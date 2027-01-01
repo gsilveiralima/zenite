@@ -1,6 +1,9 @@
-import { getSql } from "@/lib/db";
-
 import { isFeed, loadDay, renderDayHtml, type FeedId, type ListenDay } from "./listen-archive";
+
+type SavedLine = { feed: string; day: string; file: string; portuguese: string };
+
+const store = ((globalThis as typeof globalThis & { __zeniteLines?: Map<string, SavedLine> }).__zeniteLines ??=
+  new Map());
 
 export async function withSaved(feed: FeedId, day: string, recorded: ListenDay) {
   const saved = await linesForDay(feed, day);
@@ -21,14 +24,7 @@ export async function renderSavedDay(feed: FeedId, day: string) {
 const busy = new Set<string>();
 
 export async function linesForDay(feed: FeedId, day: string) {
-  try {
-    const sql = await getSql();
-    return await sql<{ file: string; portuguese: string }>`
-      select file, portuguese from voice_lines where feed = ${feed} and day = ${day}
-    `;
-  } catch {
-    return [];
-  }
+  return [...store.values()].filter((row) => row.feed === feed && row.day === day);
 }
 
 export async function translateLine(feed: string, day: string, file: string) {
@@ -36,16 +32,8 @@ export async function translateLine(feed: string, day: string, file: string) {
     return { ok: false as const, error: "Essa fala não existe." };
   }
   const id = `${feed}:${day}:${file}`;
-  let sql: Awaited<ReturnType<typeof getSql>>;
-  try {
-    sql = await getSql();
-  } catch {
-    return { ok: false as const, error: "O arquivo de traduções não abriu." };
-  }
-  const cached = await sql<{ portuguese: string }>`
-    select portuguese from voice_lines where id = ${id}
-  `;
-  if (cached[0]) return { ok: true as const, portuguese: cached[0].portuguese, cached: true };
+  const cached = store.get(id);
+  if (cached) return { ok: true as const, portuguese: cached.portuguese, cached: true };
   if (busy.has(id)) return { ok: false as const, error: "Esta fala já está sendo traduzida." };
 
   const apiKey = process.env.XAI_API_KEY;
@@ -109,11 +97,7 @@ export async function translateLine(feed: string, day: string, file: string) {
       portuguese = (body.choices?.[0]?.message?.content ?? "").trim() || "(sem fala clara)";
     }
 
-    await sql`
-      insert into voice_lines (id, feed, day, file, transcript, portuguese)
-      values (${id}, ${feed}, ${day}, ${file}, ${transcript}, ${portuguese})
-      on conflict (id) do update set portuguese = excluded.portuguese, transcript = excluded.transcript
-    `;
+    store.set(id, { feed, day, file, portuguese });
     return { ok: true as const, portuguese, cached: false };
   } finally {
     busy.delete(id);

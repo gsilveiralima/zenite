@@ -10,33 +10,63 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as EscutaDothtmlRouteImport } from './routes/escuta[.]html'
+import { Route as EscutaSplatRouteImport } from './routes/escuta/$'
+import { Route as EscutaTraduzirRouteImport } from './routes/escuta/traduzir'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const EscutaDothtmlRoute = EscutaDothtmlRouteImport.update({
+  id: '/escuta.html',
+  path: '/escuta.html',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EscutaSplatRoute = EscutaSplatRouteImport.update({
+  id: '/escuta/$',
+  path: '/escuta/$',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EscutaTraduzirRoute = EscutaTraduzirRouteImport.update({
+  id: '/escuta/traduzir',
+  path: '/escuta/traduzir',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/escuta.html': typeof EscutaDothtmlRoute
+  '/escuta/$': typeof EscutaSplatRoute
+  '/escuta/traduzir': typeof EscutaTraduzirRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/escuta.html': typeof EscutaDothtmlRoute
+  '/escuta/$': typeof EscutaSplatRoute
+  '/escuta/traduzir': typeof EscutaTraduzirRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/escuta.html': typeof EscutaDothtmlRoute
+  '/escuta/$': typeof EscutaSplatRoute
+  '/escuta/traduzir': typeof EscutaTraduzirRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths: '/' | '/escuta.html' | '/escuta/$' | '/escuta/traduzir'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/' | '/escuta.html' | '/escuta/$' | '/escuta/traduzir'
+  id: '__root__' | '/' | '/escuta.html' | '/escuta/$' | '/escuta/traduzir'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  EscutaDothtmlRoute: typeof EscutaDothtmlRoute
+  EscutaSplatRoute: typeof EscutaSplatRoute
+  EscutaTraduzirRoute: typeof EscutaTraduzirRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +78,35 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/escuta.html': {
+      id: '/escuta.html'
+      path: '/escuta.html'
+      fullPath: '/escuta.html'
+      preLoaderRoute: typeof EscutaDothtmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/escuta/$': {
+      id: '/escuta/$'
+      path: '/escuta/$'
+      fullPath: '/escuta/$'
+      preLoaderRoute: typeof EscutaSplatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/escuta/traduzir': {
+      id: '/escuta/traduzir'
+      path: '/escuta/traduzir'
+      fullPath: '/escuta/traduzir'
+      preLoaderRoute: typeof EscutaTraduzirRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  EscutaDothtmlRoute: EscutaDothtmlRoute,
+  EscutaSplatRoute: EscutaSplatRoute,
+  EscutaTraduzirRoute: EscutaTraduzirRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

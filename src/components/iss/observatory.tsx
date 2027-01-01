@@ -26,15 +26,17 @@ import {
 } from "@/lib/iss/format";
 import { GOIANIA, PLACE_KEY, PLACES, type Place } from "@/lib/iss/places";
 import { EarthView } from "./earth-view";
+import { ListenPanel } from "./listen-panel";
 import { SkyRadar } from "./sky-radar";
 
-type Tab = "radar" | "detalhes" | "aovivo";
+type Tab = "radar" | "detalhes" | "aovivo" | "escuta";
 type Sheet = "passes" | "place" | "about" | "help" | null;
 
 const TABS: { id: Tab; label: string }[] = [
   { id: "radar", label: "Radar" },
   { id: "detalhes", label: "Detalhes" },
-  { id: "aovivo", label: "Vídeo em direto" },
+  { id: "aovivo", label: "Ao vivo" },
+  { id: "escuta", label: "Escuta" },
 ];
 
 export function Observatory() {
@@ -208,7 +210,7 @@ export function Observatory() {
           </div>
         </header>
 
-        <nav className="mt-4 grid grid-cols-3 border-b border-line" aria-label="Seções">
+        <nav className="mt-4 grid grid-cols-4 border-b border-line" aria-label="Seções">
           {TABS.map((item) => {
             const on = tab === item.id;
             return (
@@ -351,6 +353,23 @@ export function Observatory() {
             </a>
           </div>
         )}
+
+        {tab === "escuta" && (
+          <div className="mt-4">
+            <ListenPanel />
+          </div>
+        )}
+
+        <footer className="mt-10 flex flex-col items-center gap-3 border-t border-line pt-6">
+          <img src="/brand/marca.svg" alt="Marca de Gabriel Silveira Lima" width={220} height={220} className="w-40" />
+          <img
+            src="/brand/assinatura.svg"
+            alt="Desenvolvido por Gabriel Silveira Lima"
+            width={1520}
+            height={440}
+            className="w-full max-w-xs"
+          />
+        </footer>
       </div>
 
       <Sheet open={sheet === "passes"} title="Passagens" onClose={() => setSheet(null)}>

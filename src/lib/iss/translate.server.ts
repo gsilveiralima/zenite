@@ -1,9 +1,18 @@
+import savedLines from "./voice-pt.json";
 import { isFeed, loadDay, renderDayHtml, type FeedId, type ListenDay } from "./listen-archive";
 
 type SavedLine = { feed: string; day: string; file: string; portuguese: string };
 
+function readSaved(): Map<string, SavedLine> {
+  const map = new Map<string, SavedLine>();
+  for (const [id, row] of Object.entries(savedLines as Record<string, SavedLine>)) {
+    if (row?.portuguese && row.file) map.set(id, row);
+  }
+  return map;
+}
+
 const store = ((globalThis as typeof globalThis & { __zeniteLines?: Map<string, SavedLine> }).__zeniteLines ??=
-  new Map());
+  readSaved());
 
 export async function withSaved(feed: FeedId, day: string, recorded: ListenDay) {
   const saved = await linesForDay(feed, day);

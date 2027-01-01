@@ -1,0 +1,446 @@
+{
+  "estacao:20261231:20261231055502.wav": {
+    "feed": "estacao",
+    "day": "20261231",
+    "file": "20261231055502.wav",
+    "portuguese": "Só a intenção geral e aí talvez eu consiga acertar. Mas no peplocker no node three, tem, eu instalei as duas PBAs novas e coloquei elas lá. E então eu não tô, meu entendimento é que eu não tô acoplando nenhuma máscara nelas. Eu tô só colocando elas lá. Tô deixando o Teflon nelas. E aí eu acho que onde as coisas não batem certo é que tem três PBAs no peplocker do end cone do node three. Tem a 1056, a 1063 e a 3002. O procedimento chama uma 3008 e me diz pra acoplar uma máscara nela. A 3008 não tá lá. A máscara que é chamada tá lá, e eu não sei se vocês quiseram dizer 3002, mas a 3002 tem máscara. E aí no airlock tem a PBA 1031."
+  },
+  "estacao:20261231:20261231055443.wav": {
+    "feed": "estacao",
+    "day": "20261231",
+    "file": "20261231055443.wav",
+    "portuguese": "Bom dia. Cê parece curtir esses plantões. ali, o, Tô tentando fazer esse procedimento da task list. Valeu por me ajudar a achar. Mas o stew track, caesar não batem direito, então eu só quero"
+  },
+  "estacao:20261231:20261231030425.wav": {
+    "feed": "estacao",
+    "day": "20261231",
+    "file": "20261231030425.wav",
+    "portuguese": "Trabalho conforme radiograma 0616, sobre a substituição EDW-U sem observações, e às 9.03 o sistema entrou no modo destilação, sem observações. Posito 9.03 destilação, obrigado."
+  },
+  "estacao:20261231:20261231055602.wav": {
+    "feed": "estacao",
+    "day": "20261231",
+    "file": "20261231055602.wav",
+    "portuguese": "Ok, primeiro de tudo, sim, eu gosto desses turnos. Orbit One é o meu favorito. Segundo, deixa eu digerir um pouco disso com meu ethos, e a gente retorna pra vocês."
+  },
+  "estacao:20261231:20261231055615.wav": {
+    "feed": "estacao",
+    "day": "20261231",
+    "file": "20261231055615.wav",
+    "portuguese": "É, ok, soa bem. Eu pensei que em vez de eu tentar fazer, a gente fica na mesma página e aí a gente faz junto."
+  },
+  "estacao:20261231:20261231061104.wav": {
+    "feed": "estacao",
+    "day": "20261231",
+    "file": "20261231061104.wav",
+    "portuguese": "Posso ir conferir o número de novo, mas são os laranjas, node three, end cone, sabe, tipo assim."
+  },
+  "estacao:20261231:20261231061003.wav": {
+    "feed": "estacao",
+    "day": "20261231",
+    "file": "20261231061003.wav",
+    "portuguese": "É, é isso que eu tava falando. Eu movi aqueles dois do JPM, eles tão no JPM deck three, aliás, naquele 50-71. É aí que isso tá. E tem tido tanta coisa se movendo ultimamente, mas só pra clareza. E aí eu movi aqueles dois, acho que era 1019 e 1033, pro node three encode nas CTBs laranjas, as CTBs EMR. Então é aí que eles tão agora. Tão naquela localização. Não têm máscaras neles. E naquela localização tem uma máscara, que é tipo, tentando lembrar de cabeça mas é tipo 1080 ou alguma coisa."
+  },
+  "estacao:20261231:20261231060914.wav": {
+    "feed": "estacao",
+    "day": "20261231",
+    "file": "20261231060914.wav",
+    "portuguese": "Ok. Então, primeiro de tudo, o hardware ofensor que foi a gênese dessa atividade desde o começo são os dois PBAs que estão no JPM 4.0 CTB 5071. Esses são os dois que a gente precisa dar melhor ventilação pra cumprir as flight rules. E pra conseguir isso, a gente tem que embaralhar um monte dos PBAs. E quando você fez a chamada original, você mencionou umas vezes Peps lockers. A gente acha que talvez você tava se referindo aos EMER CTBs que estavam no stone note, ou talvez a gente tenha cruzado os fios aí."
+  },
+  "estacao:20261231:20261231061113.wav": {
+    "feed": "estacao",
+    "day": "20261231",
+    "file": "20261231061113.wav",
+    "portuguese": "Ou a última localização onde eles sempre ficam. Posso ir pegar o número daquele PTV laranja se quiser. Certo, tem vários desses que a gente tá rastreando pelo menos, então a gente tá tentando só acompanhar pra onde cada um vai, e se quiser acertar isso via crew note depois, também serve."
+  },
+  "estacao:20261231:20261231061251.wav": {
+    "feed": "estacao",
+    "day": "20261231",
+    "file": "20261231061251.wav",
+    "portuguese": "Ok, e você comentou antes que não achou o 3008 onde a gente pensava que tava. Já encontrou isso?"
+  },
+  "estacao:20261231:20261231061232.wav": {
+    "feed": "estacao",
+    "day": "20261231",
+    "file": "20261231061232.wav",
+    "portuguese": "Certo, eles estão em 5511. Em 5511 tem atualmente aqueles dois PBAs novos mais aquela máscara que não tá conectada em nada."
+  },
+  "estacao:20261231:20261231061302.wav": {
+    "feed": "estacao",
+    "day": "20261231",
+    "file": "20261231061302.wav",
+    "portuguese": "Negativo. Eu posso, eu posso ir, eu acho, dar uma olhada nos cones da extremidade dianteira do Node two. Você quer o 3008 ali? Se você não fizer nada agora, tem atualmente, tipo, espaço do ponto de vista da geometria espacial."
+  },
+  "estacao:20261231:20261231061328.wav": {
+    "feed": "estacao",
+    "day": "20261231",
+    "file": "20261231061328.wav",
+    "portuguese": "A gente tava esperando o 3008 se mover do CTB 5511 pro CTB 5534, mas isso não é necessário pra hoje e, na verdade, tem uma auditoria chegando pra dar uma olhada em todo o equipamento de e-mail no começo da semana que vem. Então, se você achar que as coisas já tão bem resolvidas agora, a gente pode esperar até a auditoria e pegar quaisquer deltas depois."
+  },
+  "estacao:20261231:20261231061357.wav": {
+    "feed": "estacao",
+    "day": "20261231",
+    "file": "20261231061357.wav",
+    "portuguese": "Se tiver auditoria, eu tenderia a só esperar por ela, porque eu ia fazer uma auditoria hoje pra resolver isso. Então, se a intenção era só lidar com eles estarem no local certo, aqueles dois sobressalentes, então isso já foi alcançado e eu posso dar essa tarefa como completa. E acho que a gente só teria que carregar a informação da auditoria de que provavelmente vai precisar ser rearranjado."
+  },
+  "estacao:20261231:20261231061441.wav": {
+    "feed": "estacao",
+    "day": "20261231",
+    "file": "20261231061441.wav",
+    "portuguese": "Então a auditoria virou um audit fix, é o que eu tô dizendo. É, te entendo. Coloca um tempinho a mais porque provavelmente vão ter deltas. A gente tem mais uma pergunta pra você. Na stow note, linhas 25 e 26, a gente tá pedindo pra você mover o DBA 3012 com um QDMA attached pro gem overhead 6 peps locker. Isso você consegue cuidar ou já tá feito?"
+  },
+  "estacao:20261231:20261231061621.wav": {
+    "feed": "estacao",
+    "day": "20261231",
+    "file": "20261231061621.wav",
+    "portuguese": "Acho que o 3012 não existe na localização atual daquela que ainda era conhecida. Quer dizer, eu, tô de boa pra mover ele. Só preciso achar."
+  },
+  "estacao:20261231:20261231061643.wav": {
+    "feed": "estacao",
+    "day": "20261231",
+    "file": "20261231061643.wav",
+    "portuguese": "Tem três PBAs nesse node three port N column. 1063 no stono, 1056 no stono, e 3002 não no stono, o que quer dizer que donot tem 3012 e 3008 não no, não tão onde eram esperados. Does corretamente pega 10"
+  },
+  "estacao:20261231:20261231061726.wav": {
+    "feed": "estacao",
+    "day": "20261231",
+    "file": "20261231061726.wav",
+    "portuguese": "Ok, vamos nessa então, Emil. Pega o 2DMA no Emerci TB, do cone do node 3.0 e um TBA da sua escolha e posiciona no que a gente espera ser o JTM overhead 6 pet locker vazio."
+  },
+  "estacao:20261231:20261231061749.wav": {
+    "feed": "estacao",
+    "day": "20261231",
+    "file": "20261231061749.wav",
+    "portuguese": "Ok, vou fazer isso. E vou só checar a sinking thing naquele locker, mas se estiver vazio, eu pego um dos extras e coloco lá. E se não estiver vazio, então a gente tá adiantado na nossa auditoria."
+  },
+  "estacao:20261231:20261231062522.wav": {
+    "feed": "estacao",
+    "day": "20261231",
+    "file": "20261231062522.wav",
+    "portuguese": "É verdade. A gente fez o bastante. Eu diria que alguns de nós quebraram recordes no número de spacewalks numa missão."
+  },
+  "estacao:20261231:20261231062417.wav": {
+    "feed": "estacao",
+    "day": "20261231",
+    "file": "20261231062417.wav",
+    "portuguese": "Comandando do nil no dois. Eu, não tem nada no JPM overhead fix, mas tô implantando PBAs serial number 1033 com mask 1080 pra aquela localização. Também fiz tipo um speed audit do node two end cone e airlock e node three end cone, e fiz uns vídeozinhos caso alguém queira pegar tipo uma noção rápida do que tem lá. Vou colocar eles no Mac server."
+  },
+  "estacao:20261231:20261231062535.wav": {
+    "feed": "estacao",
+    "day": "20261231",
+    "file": "20261231062535.wav",
+    "portuguese": "Isso é um daqueles tipo feitos inaudaciosos, né. Não sei se cê realmente quer esse moniker."
+  },
+  "estacao:20261231:20261231081020.wav": {
+    "feed": "estacao",
+    "day": "20261231",
+    "file": "20261231081020.wav",
+    "portuguese": "Bom dia. Nosso laptop AMS no Columbus forward two está sem resposta. Se puderem checar todas as conexões do laptop AMS, reportar pra gente qualquer mensagem de erro na tela e depois fazer um hard power cycle, isso nos ajudaria."
+  },
+  "estacao:20261231:20261231073520.wav": {
+    "feed": "estacao",
+    "day": "20261231",
+    "file": "20261231073520.wav",
+    "portuguese": "Estou olhando o procedimento, e no passo dois tem um passo pra verificar que a pressão da linha de N2 é maior que 517 e eu tô vendo pressão de linha zero naquela página no PCS, então só quero confirmar que a gente ainda tá bom pra press. Talvez os dados estejam lagando pra você, mas o ethos de fato checou os dados e tá aceitável. Vocês tão bons pra pegar no passo três."
+  },
+  "estacao:20261231:20261231081216.wav": {
+    "feed": "estacao",
+    "day": "20261231",
+    "file": "20261231081216.wav",
+    "portuguese": "Installation on two, teve uma mensagem dizendo que o system detectou um cooling fan não operando corretamente. Era system fan 90B o error code e tá booting out agora."
+  },
+  "estacao:20261231:20261231120705.wav": {
+    "feed": "estacao",
+    "day": "20261231",
+    "file": "20261231120705.wav",
+    "portuguese": "Station, Houston, spacing round two, para qualquer membro da USOS, três itens curtos antes do long weekend."
+  },
+  "estacao:20261231:20261231082230.wav": {
+    "feed": "estacao",
+    "day": "20261231",
+    "file": "20261231082230.wav",
+    "portuguese": "Exatamente por isso que eu tava chamando. Ei, eu vejo que a atividade na verdade começa num período de LOS, então eu pensei em chamar. Você está go, Lucas go in, no passo 2.2."
+  },
+  "estacao:20261231:20261231120732.wav": {
+    "feed": "estacao",
+    "day": "20261231",
+    "file": "20261231120732.wav",
+    "portuguese": "Excelente. Esses são, honestamente, bem baixa prioridade, mas se a gente conseguir tirar eles da frente, meio que ajuda a gente com a papelada e o planejamento e tal. Número um, a gente tá com uma certa dificuldade com o nosso CMAX e gostaria de fingers pra power cycle o add link no node two, e isso é a área do deck three, deck four. Se vocês conseguirem fazer isso, ia, ia ajudar a gente. Essa é a primeira coisa."
+  },
+  "estacao:20261231:20261231120843.wav": {
+    "feed": "estacao",
+    "day": "20261231",
+    "file": "20261231120843.wav",
+    "portuguese": "Recebido, isso está em andamento, e a tomada foi ciclada."
+  },
+  "estacao:20261231:20261231120808.wav": {
+    "feed": "estacao",
+    "day": "20261231",
+    "file": "20261231120808.wav",
+    "portuguese": "Power cycle, admin, O2, deck two, área do deck four. A gente cuida disso agora. Em seguida eu vejo as notas da tripulação no termo WAC do Josh, desculpa, do Luke, e obrigado pela nota da tripulação. A gente precisa de uma contagem de flush no WAC também, se puderem. A gente não conseguiu baixar os dados no procedimento. Vocês podem muito bem ter colocado no procedimento, mas simplesmente não desceu pra gente, e eu queria ter certeza que a gente pegou. Então uma contagem de flush no WAC seria bom."
+  },
+  "estacao:20261231:20261231120852.wav": {
+    "feed": "estacao",
+    "day": "20261231",
+    "file": "20261231120852.wav",
+    "portuguese": "Cópia no addling power cycle, e valeu pela flush count chegando. Última coisa: a gente notou na task list que tem dois itens lá. Tem um EVA ECWSOBT e um EVA SAFER VRT marcados complete, mas quem fez esses training modules de fininho usou um SSC genérico, e a gente não sabe quem completou. O que isso significa pra nós é que daqui a uma semana ou assim esses itens ficam hard scheduled nas pessoas. Então quem fez de fininho não ganha crédito, e eu queria garantir duas coisas. Um, se puderem nos avisar quem fez esse training, e dois, quando forem fazer esse tipo de training, pra todo mundo, é bom logar com o ID pra gente conseguir trackear."
+  },
+  "estacao:20261231:20261231120957.wav": {
+    "feed": "estacao",
+    "day": "20261231",
+    "file": "20261231120957.wav",
+    "portuguese": "Ok, copiado. Primeiro, antes que eu esqueça, a gente tem o flush count em 1 0 3 9 6 1, e aí a gente copia no EDC, CWS, e o favor VRT OBTs. A gente acredita que foi um não, mas na verdade completou esses mais recentemente e isso são boas palavras pra gente no futuro marcar com o crew ID. A gente não tava rastreando isso, então a gente vai fazer isso no futuro. Mas pra seguir em frente a gente pode marcar esses como incompletos porque agora a gente vai precisar de novos tripulantes pra completar esses pras próximas EVOs. Essas são todas boas palavras, e obrigado pelos três. Deixa eu só dizer, conforme o dia vai se encerrando pra vocês, tem sido uma honra estar aqui com todos nós, estive aqui com vocês na véspera de Ano Novo, e a gente deseja a vocês um, um ótimo começo de ano novo que vem essa noite."
+  },
+  "estacao:20261231:20261231121052.wav": {
+    "feed": "estacao",
+    "day": "20261231",
+    "file": "20261231121052.wav",
+    "portuguese": "Agradecemos isso, Teej. A gente realmente agradece o apoio de todo mundo nas festas. Obviamente, essa festa ficou um pouco diferente até a bordo. A gente realmente agradece o apoio de todo mundo do solo, e esperamos que todo mundo descanse um pouco entrando em 2027. Ansiosos pra passar o Ano Novo com vocês todos e só agradecer tudo que vocês fazem pelo programa. Feliz Ano Novo. E Feliz Ano Novo pra vocês também."
+  },
+  "lunar:20260410:20260410015941.wav": {
+    "feed": "lunar",
+    "day": "20260410",
+    "file": "20260410015941.wav",
+    "portuguese": "Ei, bom dia. Só queria avisar vocês que a gente tá com uns problemas de IT aqui em cima. Parece que todos os computadores e também nossos iPads quando a gente tá no Node 2 não têm nenhuma capacidade de pegar ops products ou crew nets ou nada disso. Então todas as nossas personal entities, nosso email etcetera, tá tudo, tudo parece fora. Parece que é só no Node 2 e o lab e o Node 1 a gente parece ter recuperado a conectividade, mas não deu pra investigar totalmente outras áreas, mas parece que a gente não tem acesso de IT no Node 2. Beleza. Isso parece problema de segunda-feira, não de sexta-feira. A gente tá checando pra vocês."
+  },
+  "lunar:20260410:20260410030000.wav": {
+    "feed": "lunar",
+    "day": "20260410",
+    "file": "20260410030000.wav",
+    "portuguese": "Ok, você tá em valencos, então eu faço uma segunda nota de extensão, a que eu recuperei era da mesma localização, e eu tô pegando o 2102022, trocando eles no mesmo 5115. Você recuperou de uma localização diferente, mas pode colocar de volta nessa localização overhead three de onde você tá recuperando o novo."
+  },
+  "lunar:20260410:20260410050336.wav": {
+    "feed": "lunar",
+    "day": "20260410",
+    "file": "20260410050336.wav",
+    "portuguese": "Controle, Aaron, tenho umas perguntas sobre a Rua QD. Consegui tirar aquela jam nut. É difícil encaixar o crow foot embaixo porque a visibilidade é bem ruim, e o crow foot só entra em uma ou duas orientações específicas por causa das nervuras do outro lado. Pra ficar rente é bem complicado, e tem um monte de cabos e fios embaixo atrapalhando o acesso. Foi difícil tirar a primeira, mas consegui. Na hora de colocar a nova, a jam nut não aperta até o topo ficar rente. Tem lados planos e tem uma nota dizendo pra deixar o lado plano rente ao metal, e agora está. Mas parece que deveria ter um spacer do outro lado da jam nut, e no vídeo de um dos passos anteriores aparece um spacer. Só que não tinha spacer na antiga e não veio spacer nessa nova. Tentei usar uma chave pra segurar o outro lado — isso não estava no procedimento — usando o crowfoot pra segurar e ter alavanca, e apertei um pouco mais. Ainda assim ela ainda mexe um pouco pra cima e pra baixo entre as placas de metal. Queria saber se isso tá ok, ou se a gente precisa afrouxar e colocar um spacer, ou o que vocês recomendam."
+  },
+  "lunar:20260410:20260410050522.wav": {
+    "feed": "lunar",
+    "day": "20260410",
+    "file": "20260410050522.wav",
+    "portuguese": "Controle, beleza. Só mais uma pergunta sobre isso. Eu tava segurando o outro lado, basicamente o lado preso na conexão root E2, a mangueira. Tem uma porca e depois o conector da própria mangueira, então usei uma chave pra segurar o lado do conector. Minha única preocupação é: se eu tô segurando essa porca, posso estar afrouxando a conexão entre o conector e a porca do outro lado da placa? Queria só confirmar se de fato preciso segurar uma delas — se é a porca de baixo ou o conector."
+  },
+  "lunar:20260410:20260410050714.wav": {
+    "feed": "lunar",
+    "day": "20260410",
+    "file": "20260410050714.wav",
+    "portuguese": "Não, não tenho certeza. Não me lembro se tava levantando antes de eu tentar tirar o outro lado, mas como eu tava começando pelo outro lado, não tava muito focado nisso, e não precisei segurar o outro lado pra tirar o outro, então parecia que o outro tava bem mais solto."
+  },
+  "lunar:20260410:20260410050621.wav": {
+    "feed": "lunar",
+    "day": "20260410",
+    "file": "20260410050621.wav",
+    "portuguese": "Controle, mais uma info pra ajudar. O anel de metal que vai na placa de metal: é um círculo com duas bordas planas, encaixa no recesso retangular da placa. Tá justo o bastante agora, não gira — o lado plano fica sempre em contato com o lado plano. Não consigo girar o furo, mas tem uma folga: o lado plano do círculo levanta um pouco, não fica totalmente nivelado e justo contra a placa."
+  },
+  "lunar:20260410:20260410051110.wav": {
+    "feed": "lunar",
+    "day": "20260410",
+    "file": "20260410051110.wav",
+    "portuguese": "Ele com certeza não vai soltar, mas vai ter, tipo, sei lá quanta pressão, se tiver alguma, que essa linha recebe, então tipo, ela pode só se mexer meio pra cima e pra trás e pra frente e bater um pouco, mas eu tô bem confiante que essa coisa não vai sair. Na real, eu tô assumindo que da próxima vez que for removida, essa vai ser bem difícil de tirar."
+  },
+  "lunar:20260410:20260410062154.wav": {
+    "feed": "lunar",
+    "day": "20260410",
+    "file": "20260410062154.wav",
+    "portuguese": "Oi Aaron, então enquanto eu tava recolocando esse sensor de alta pressão, o... não sei se você consegue ver no vídeo, provavelmente iluminou daí, a correia de aterramento desconectou, não na parte que eu conectei tipo o soquete. Tem tipo uma parte escura, cor de latão, uns poucos centímetros longe de onde ela é rosqueada no sensor, e ela se soltou ali. basicamente parece que, é tipo um encaixe pequenininho que, parece um conector LEMO, obviamente. Não é um conector LEMO, mas tem tipo duas metades de metal, e é, isso é tipo um pontinho de emenda onde elas se juntam. Então, acho que consigo encaixar de novo, mas não sei se essas, se isso vai ficar frouxo demais, tipo se era pra ser crimpado ali ou não."
+  },
+  "lunar:20260410:20260410062516.wav": {
+    "feed": "lunar",
+    "day": "20260410",
+    "file": "20260410062516.wav",
+    "portuguese": "Afrouxei o parafuso onde o ground scouting sharp de fato conecta e consegui casar os dois lados naquela área mais escura meio crimpada. Estão firmes, acho que é encaixe por fricção. Acho que ficam no lugar, mas me avisa se quiser que eu crimpe as bordas pra garantir que não se mexam."
+  },
+  "lunar:20260410:20260410062718.wav": {
+    "feed": "lunar",
+    "day": "20260410",
+    "file": "20260410062718.wav",
+    "portuguese": "Sim, vou tentar aproximar a câmera e apontar pra conexão. Basicamente tem uma emenda entre o fio de aterramento branco e é igual no outro também, então acho que isso é só o design mesmo e desconectou ali, mas agora nem consigo desconectar de novo, então vou aproximar a câmera e apontar com o dedo a conexão que eu tô falando."
+  },
+  "lunar:20260410:20260410083115.wav": {
+    "feed": "lunar",
+    "day": "20260410",
+    "file": "20260410083115.wav",
+    "portuguese": "Ok, e eu acho que consigo encaixar porque tenho aquele bloco enorme de espaço cinza. Tô de boa em só pegar um almoço mais curto. Vou falar com o time e a gente vê. Quer dizer, posso depois que eu finalizar aqui, pegar um almoço rápido e fazer essa inspeção um pouco mais tarde. Mas entendi que a primeira a adiar seria a auditoria JLP one, e a segunda era qual mesmo? Jax, node two overhead, four cleanup."
+  },
+  "lunar:20260410:20260410083020.wav": {
+    "feed": "lunar",
+    "day": "20260410",
+    "file": "20260410083020.wav",
+    "portuguese": "Certo, então no panorama geral, o que estamos pensando é liberar um tempo pra vocês esta tarde. A gente na verdade tem o Jack realizando a inspeção do badge de vocês no lugar da limpeza dele do Node 2 overhead 4, e aí a Sophie pode realizar a limpeza do Node 2 overhead 4 no lugar da auditoria JLP."
+  },
+  "lunar:20260410:20260410091224.wav": {
+    "feed": "lunar",
+    "day": "20260410",
+    "file": "20260410091224.wav",
+    "portuguese": "E passo um ponto um, verificando os overlays do visiting vehicle no monitor. Tudo que eu vejo é o círculo pequeno que costuma sobrepor a luz no visiting vehicle. Não vejo nenhuma outra simbologia. Checando se é isso que vocês esperam pra esse passo ou não."
+  },
+  "lunar:20260410:20260410101133.wav": {
+    "feed": "lunar",
+    "day": "20260410",
+    "file": "20260410101133.wav",
+    "portuguese": "Ok, achei um monte de caps vazios no saco Ziploc dentro do CPP nesse passo, e vou mostrar dois na câmera aqui. Os dois têm o serial number N A T C R P C traço N traço 1 5 traço 0. Parecem similares por dentro, bem diferentes por fora. Só queria saber se vocês querem que eu reporte esses como o mesmo part number kit cap ou se reporto como diferentes."
+  },
+  "lunar:20260410:20260410103750.wav": {
+    "feed": "lunar",
+    "day": "20260410",
+    "file": "20260410103750.wav",
+    "portuguese": "Bom dia, Reed, Victor, Christina e Jeremy, aqui Jack e Jack Brownman checando da USA. Esperamos que aquele pedaço da nossa música Free ajude a começar o dia de vocês com o tipo certo de elevação. Só queremos dizer o quanto estamos orgulhosos de vocês. Leva coragem, garra e liberdade pra perseguir o desconhecido. É o espírito americano mais puro. Milhões lá em casa estão olhando pra cima e se sentindo mais inspirados por causa de vocês. Continuem voando forte, continuem voando seguros. Mal podemos esperar pra receber vocês em casa. Venham nos ver na estrada."
+  },
+  "lunar:20260410:20260410101909.wav": {
+    "feed": "lunar",
+    "day": "20260410",
+    "file": "20260410101909.wav",
+    "portuguese": "Ei, completei até o passo quatro decimal três do procedimento. O novo ATU tá instalado, sem problemas. Vou baixar as fotos daqui a pouco. Os serial numbers tão conforme a stow note e devem ser downlinked, tão salvos no procedimento. E vou seguir com o stowage. Assumo que vocês vão atualizar o IMS?"
+  },
+  "lunar:20260410:20260410105831.wav": {
+    "feed": "lunar",
+    "day": "20260410",
+    "file": "20260410105831.wav",
+    "portuguese": "Tudo olhando bem e no caminho certo pra reentrada por volta das 23:45 GMT hoje. A tripulação tá acordada, receberam uma excelente música de despertar essa manhã, e tão reconfigurando a cabine pra reentrada. A gente tá olhando isso, mas você vai estar sobre aquela parte aproximada do mundo quando eles tiverem reentrando, então a gente tá juntando umas palavras e fazendo uns cálculos pra ver se você consegue ver alguma coisa."
+  },
+  "lunar:20260410:20260410112011.wav": {
+    "feed": "lunar",
+    "day": "20260410",
+    "file": "20260410112011.wav",
+    "portuguese": "Controle, aqui não ouvi nenhum side tone, nem zumbido, nem tom de ocupado busy tone pelo Comcast. Também não ouvi side tone nem nada parecido. Não tinha certeza se era pra ouvir meu próprio side tone. Só queria confirmar se tá tudo funcionando, plugado e configurado certo pro som."
+  },
+  "lunar:20260410:20260410122244.wav": {
+    "feed": "lunar",
+    "day": "20260410",
+    "file": "20260410122244.wav",
+    "portuguese": "Vocês têm tempo e disponibilidade, felizes em ajudar, e foi um i5 incrível, não foi falha nenhuma. Essa é a minha história e eu fico com ela. Acreditamos em vocês com certeza, e não vamos checar as outras câmeras depois. Gostaríamos de mais ajuda com o warp. Travamos de novo, então gostaríamos de fazer um hard power reset, e me avise quando estiver pronto para copiar o passo."
+  },
+  "lunar:20260410:20260410122313.wav": {
+    "feed": "lunar",
+    "day": "20260410",
+    "file": "20260410122313.wav",
+    "portuguese": "Passo a passo do tópico. O que a gente quer que você faça: desligar o laptop, OFF, desconectar a cadeia de energia, remover a bateria, segurar o botão de energia por 15 segundos. Concluído isso, recolocar a bateria, plugar a cadeia de energia, verificar se o LED de energia está aceso, e então ligar o laptop de novo."
+  },
+  "lunar:20260410:20260410122930.wav": {
+    "feed": "lunar",
+    "day": "20260410",
+    "file": "20260410122930.wav",
+    "portuguese": "Estou pegando um flash drive shrimp, último na localização, lab 1. Tá num, num saco Ziploc etiquetado shrimp GMT-91, e vou colocar no vídeo pro downlink pro POC restricted shrimp. Tudo certo, obrigado."
+  },
+  "lunar:20260410:20260410122839.wav": {
+    "feed": "lunar",
+    "day": "20260410",
+    "file": "20260410122839.wav",
+    "portuguese": "Outra coisa que a gente gostaria de pedir é ajuda pra baixar o vídeo do shrimp. Quando você estiver pronto pra copiar, eu passo isso pra você. A gente tinha um plano pra completar esse vídeo ontem à noite, e isso já foi feito. Você vai recuperar o flash drive shrimp64 65 USD estocado com o flash card retido. Última localização conhecida é lab1.6. O flash drive está dentro de um saco Ziploc rotulado shrimp GMT 91. Quando tiver isso, instala em qualquer SSD, coloca o vídeo na pasta video for download e depois encaminha o QIC. Quando pedir input, digita restricted dash shrimp. Copy. Obrigado, ma'am."
+  },
+  "lunar:20260410:20260410135440.wav": {
+    "feed": "lunar",
+    "day": "20260410",
+    "file": "20260410135440.wav",
+    "portuguese": "Exato, a gente vê a mesma coisa a bordo e a gente só queria mandar um super alô praquela equipe da ESA Airbus, pros nossos amigos na Holanda e na Alemanha e no Glenn Research Center. Esse veículo nos alimentou e nos propeliu da Terra à Lua e de volta com extrema precisão e a gente tá empolgado de fazer parte do time de vocês."
+  },
+  "lunar:20260410:20260410153542.wav": {
+    "feed": "lunar",
+    "day": "20260410",
+    "file": "20260410153542.wav",
+    "portuguese": "Company, Jessica no dois, go for crew viewing. Certo, então temos uma mensagem a bordo. É a mensagem zero five three four, que os view angles estão thumbs up to perform at one to for the flight path angle. Hash mark update, então queríamos confirmar que vocês de fato executaram o procedimento set EI FPA limits. E em segundo lugar, queremos a opinião de vocês sobre o in and out SEAMS caution. Isso é algo que vai distrair a ponto de a gente inibir?"
+  },
+  "lunar:20260410:20260410165050.wav": {
+    "feed": "lunar",
+    "day": "20260410",
+    "file": "20260410165050.wav",
+    "portuguese": "O que a gente gostaria de fazer é abrir a válvula iso do ARS pra misturar o ar da cabine e do suit loop por enquanto, e a gente só precisaria de um chamado de vocês quando a Christina e o Jeremy estiverem entrando nos assentos e a poucos minutos dos leak checks, e a gente coloca isso de volta numa boa config pra vocês começarem o próximo leak check."
+  },
+  "lunar:20260410:20260410154527.wav": {
+    "feed": "lunar",
+    "day": "20260410",
+    "file": "20260410154527.wav",
+    "portuguese": "Lido, boa pegada. A explicação aí é que o delta V é sobre o que a gente espera update-wise, mas o cálculo do TGO não tá entendendo que você não vai ter o SM quando o CM atual rays. Então ele tá fazendo um cálculo de massa diferente ali."
+  },
+  "lunar:20260410:20260410183058.wav": {
+    "feed": "lunar",
+    "day": "20260410",
+    "file": "20260410183058.wav",
+    "portuguese": "Integrity, Houston. Pras duas prop cautions habilitadas, o que rolou é que enquanto os thrusters tavam disparando, vários pressure sensors em cada uma das strings divergiram um pouco um do outro. Esses limits parecem bem apertados. A gente acha que pode rolar de novo quando os thrusters dispararem no futuro, então vamos suppress essas mensagens."
+  },
+  "lunar:20260410:20260410183814.wav": {
+    "feed": "lunar",
+    "day": "20260410",
+    "file": "20260410183814.wav",
+    "portuguese": "A manobra final agora está completa. Nossa trajetória para splashdown no Pacífico twenty-nine minutos a partir de agora está definida e não será mais alterada, e temos o ângulo de ataque certo pra mitigar quaisquer cargas de calor excessivas no veículo durante entry interface. Integrity, Houston. Um heads up sobre cobertura de comm."
+  },
+  "lunar:20260410:20260410183934.wav": {
+    "feed": "lunar",
+    "day": "20260410",
+    "file": "20260410183934.wav",
+    "portuguese": "Vinte e quatro segundos após a entry interface, vamos entrar num período de blackout de seis minutos em que vamos perder as comunicações com a tripulação. Isso é esperado devido ao acúmulo de plasma em torno do veículo. É um efeito de ionização devido à colisão, digamos assim, da velocidade da spacecraft com o atrito da atmosfera da Terra. Esse blackout de seis minutos é esperado para começar às six fifty-three and fifty-four seconds PM Central Time."
+  },
+  "lunar:20260410:20260410184211.wav": {
+    "feed": "lunar",
+    "day": "20260410",
+    "file": "20260410184211.wav",
+    "portuguese": "(sem fala clara)"
+  },
+  "lunar:20260410:20260410184006.wav": {
+    "feed": "lunar",
+    "day": "20260410",
+    "file": "20260410184006.wav",
+    "portuguese": "Vamos atingir nossa velocidade de pico de vinte e quatro mil seiscentos e sessenta e um milhas por hora. Fica logo abaixo, com base em dados não oficiais do flight dynamics officer agora, vai ficar logo abaixo do recorde de velocidade estabelecido pela Apollo 10 de vinte e quatro mil setecentos e noventa e um milhas por hora em 1969."
+  },
+  "lunar:20260410:20260410184622.wav": {
+    "feed": "lunar",
+    "day": "20260410",
+    "file": "20260410184622.wav",
+    "portuguese": "Integridade de volta em atitude EI. Nó 5 7 7 5 9 0. A gente deve o mesmo a bordo, Jackie. 9 3 4. Transceive nó 5 1 6 2 2 1. Transceive. Deuce e purge completo. Tripulação e veículo configurados pra entrada."
+  },
+  "lunar:20260410:20260410184837.wav": {
+    "feed": "lunar",
+    "day": "20260410",
+    "file": "20260410184837.wav",
+    "portuguese": "Mais uma vez, só um lembrete: uns 24 segundos após a entry interface, a gente espera perder as comunicações com o veículo e a tripulação durante um período de blackout de seis minutos, quando um escudo de plasma vai se formar ao redor da espaçonave devido à ionização, pelos efeitos de aquecimento."
+  },
+  "lunar:20260410:20260410184902.wav": {
+    "feed": "lunar",
+    "day": "20260410",
+    "file": "20260410184902.wav",
+    "portuguese": "E a Flight Dynamics acabou de confirmar que teremos um período de blackout de exatamente seis minutos de duração. Mais uma vez, isso se deve ao acúmulo de plasma em torno do veículo que vai impedir comunicações e dados, mas não vamos conseguir falar com os tripulantes nesse momento, nem receber dados aqui na sala de controle de voo. Tudo está bem a bordo. Só confirmando: nenhum download pré-EI."
+  },
+  "lunar:20260410:20260410191657.wav": {
+    "feed": "lunar",
+    "day": "20260410",
+    "file": "20260410191657.wav",
+    "portuguese": "Atingindo a velocidade de pico logo depois que o blackout começou. A gente saiu do blackout, mas os recovery imagery airborne assets conseguiram pegar a descida da Integrity quase na hora na entry interface, rastreando o veículo o caminho todo pra baixo."
+  },
+  "lunar:20260410:20260410191044.wav": {
+    "feed": "lunar",
+    "day": "20260410",
+    "file": "20260410191044.wav",
+    "portuguese": "Estável um, vertical, o sistema de endireitamento do módulo da tripulação está sendo acionado, os cinco airbags sendo inflados com hélio para manter a configuração vertical do veículo. Esta foi uma entrada de livro-texto e um toque de livro-texto para a integridade, Reid Wiseman, Victor Glover, Christina Cook e Jeremy Hansen de volta à Terra após uma jornada ao redor da Lua."
+  },
+  "lunar:20260410:20260410191718.wav": {
+    "feed": "lunar",
+    "day": "20260410",
+    "file": "20260410191718.wav",
+    "portuguese": "E finalmente vocês viram a sequência de abertura dos chutes. Primeiro a forward bay cover sendo puxada do topo do veículo por uma série de três paraquedas. Depois os drogue chutes foram abertos, seguidos pelos três main chutes que reduziram a velocidade de splashdown da Integrity para apenas 19 milhas por hora."
+  },
+  "lunar:20260410:20260410192121.wav": {
+    "feed": "lunar",
+    "day": "20260410",
+    "file": "20260410192121.wav",
+    "portuguese": "Enquanto a gente continua a acertar as comunicações entre a Integrity e as equipes de recovery, estamos de stand-by pro início dos procedimentos de power down. Como vocês estão vendo, as equipes de recovery estão se movendo em direção ao lado da cápsula. O próximo grande evento vai ser a ereção daquela grande balsa inflável chamada front porch."
+  },
+  "lunar:20260410:20260410192559.wav": {
+    "feed": "lunar",
+    "day": "20260410",
+    "file": "20260410192559.wav",
+    "portuguese": "Aqui é o Controle da Missão Houston. Enquanto ficamos de prontidão pro estabelecimento das comunicações entre a Integrity e a equipe de recuperação que tá basicamente de prontidão bem perto da espaçonave, a gente vai pro convés do USS John P. Murtha. Megan Cruz tá de prontidão com o Administrador Jared Isaacman."
+  },
+  "lunar:20260410:20260410192310.wav": {
+    "feed": "lunar",
+    "day": "20260410",
+    "file": "20260410192310.wav",
+    "portuguese": "É tudo parte da coordenação pro power down do veículo que vai iniciar a operação de recuperação de fato. Os primeiros barcos com os Navy divers a bordo tão de prontidão, esperando fechar na integrity, começar o processo de erguer a grande balsa inflável."
+  },
+  "lunar:20260410:20260410193502.wav": {
+    "feed": "lunar",
+    "day": "20260410",
+    "file": "20260410193502.wav",
+    "portuguese": "Node 4 0 4 8 3, node 4 1 0 0 5, transmita node 5 1 6 2 2 1, transmita"
+  }
+}

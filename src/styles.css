@@ -1,0 +1,104 @@
+@import "@fontsource/outfit/400.css";
+@import "@fontsource/outfit/500.css";
+@import "@fontsource/outfit/600.css";
+@import "@fontsource/ibm-plex-mono/400.css";
+@import "@fontsource/ibm-plex-mono/500.css";
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --color-bg: #09080c;
+  --color-bg-elev: #110e16;
+  --color-surface: #16131c;
+  --color-surface-2: #221c28;
+  --color-line: #3a3228;
+  --color-fg: #f6efe4;
+  --color-muted: #b3a89a;
+  --color-faint: #7d7468;
+  --color-gold: #e4b15c;
+  --color-gold-2: #f3d7a4;
+  --color-ink: #1a140c;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+  }
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background: var(--color-bg);
+    color: var(--color-fg);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.45;
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 2px;
+  }
+}
+
+.kicker {
+  font-size: 0.68rem;
+  line-height: 1.3;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-faint);
+  font-weight: 500;
+}
+
+.readout {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--color-gold);
+  font-weight: 500;
+}
+
+.sky {
+  min-height: 100dvh;
+  background:
+    radial-gradient(ellipse at 50% -8%, #2a2218 0%, transparent 52%),
+    radial-gradient(ellipse at 100% 100%, #1a1422 0%, transparent 42%),
+    var(--color-bg);
+}
+
+.sky-stars {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  background-image:
+    radial-gradient(1px 1px at 12% 18%, rgba(243, 215, 164, 0.7) 50%, transparent 50%),
+    radial-gradient(1px 1px at 28% 72%, rgba(246, 239, 228, 0.45) 50%, transparent 50%),
+    radial-gradient(1.5px 1.5px at 72% 22%, rgba(228, 177, 92, 0.8) 50%, transparent 50%),
+    radial-gradient(1px 1px at 84% 64%, rgba(246, 239, 228, 0.4) 50%, transparent 50%),
+    radial-gradient(1px 1px at 46% 40%, rgba(246, 239, 228, 0.35) 50%, transparent 50%),
+    radial-gradient(1px 1px at 8% 88%, rgba(228, 177, 92, 0.45) 50%, transparent 50%),
+    radial-gradient(1px 1px at 63% 86%, rgba(246, 239, 228, 0.35) 50%, transparent 50%);
+}
+
+.safe-pad {
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .iss-pulse {
+    animation: iss-pulse 2.4s ease-in-out infinite;
+  }
+}
+
+@keyframes iss-pulse {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 1;
+  }
+}

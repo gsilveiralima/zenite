@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#09080c">
+<title>Zênite — passagens da ISS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+  :root {
+    --bg: #09080c; --elev: #110e16; --surface: #16131c; --line: #3a3228;
+    --fg: #f6efe4; --muted: #b3a89a; --faint: #7d7468; --gold: #e4b15c; --gold-2: #f3d7a4;
+  }
+  * { box-sizing: border-box; }
+  html { color-scheme: dark; }
+  body {
+    margin: 0; min-height: 100dvh; background:
+      radial-gradient(ellipse at 50% -8%, #2a2218 0%, transparent 52%),
+      var(--bg);
+    color: var(--fg); font-family: Outfit, sans-serif; line-height: 1.45;
+  }
+  button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+  .wrap { max-width: 32rem; margin: 0 auto; padding: 1rem 1rem 2.5rem; }
+  header { display: flex; justify-content: space-between; gap: .5rem; align-items: flex-start; }
+  h1 { margin: 0; font-size: 1.5rem; font-weight: 600; color: var(--gold); letter-spacing: -.02em; }
+  .sub { margin: .1rem 0 0; color: var(--muted); font-size: .9rem; }
+  #placeName { color: var(--gold); padding: .2rem 0; }
+  .icons { display: flex; }
+  .icons button, .fab { width: 2.75rem; height: 2.75rem; color: var(--gold); }
+  nav { display: grid; grid-template-columns: 1fr 1fr 1fr; border-bottom: 1px solid var(--line); margin-top: .75rem; }
+  nav button { padding: .75rem .2rem; font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); border-bottom: 2px solid transparent; }
+  nav button.on { color: var(--gold); border-bottom-color: var(--gold); }
+  .kicker { margin: 0; font-size: .68rem; letter-spacing: .14em; text-transform: uppercase; color: var(--faint); font-weight: 500; }
+  .read { font-family: "IBM Plex Mono", ui-monospace, monospace; color: var(--gold); font-weight: 500; font-variant-numeric: tabular-nums; }
+  .hero { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; border-bottom: 1px solid color-mix(in srgb, var(--gold) 40%, transparent); padding: 1rem 0; }
+  .hero .read { font-size: 1.45rem; line-height: 1.1; margin: .25rem 0 0; }
+  .right { text-align: right; }
+  .card { border: 1px solid var(--line); background: var(--surface); border-radius: 1rem; padding: .9rem .7rem; }
+  .grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: .85rem .4rem; }
+  .grid3 .read { font-size: .82rem; margin: .2rem 0 0; }
+  .mid { text-align: center; }
+  .note { color: var(--muted); font-size: .9rem; }
+  .stage { position: relative; aspect-ratio: 1; margin-top: .75rem; }
+  canvas { width: 100%; height: 100%; touch-action: none; }
+  .fabs { position: absolute; top: .4rem; display: flex; flex-direction: column; gap: .4rem; }
+  .fabs.r { right: .4rem; } .fabs.l { left: .4rem; }
+  .fab { border: 1px solid var(--line); background: color-mix(in srgb, var(--elev) 85%, transparent); border-radius: .7rem; }
+  h2 { font-size: 1.1rem; margin: 1.25rem 0 .5rem; }
+  pre { overflow-x: auto; font-size: .72rem; line-height: 1.5; white-space: pre; }
+  .row { display: flex; justify-content: space-between; align-items: center; gap: .5rem; }
+  iframe { width: 100%; aspect-ratio: 16/9; border: 0; background: #000; border-radius: 1rem; }
+  dialog { width: min(32rem, 100%); margin: auto auto 0; border: 1px solid var(--line); border-radius: 1.2rem 1.2rem 0 0; background: var(--elev); color: var(--fg); padding: 1rem 1rem 1.5rem; max-height: 85dvh; }
+  dialog::backdrop { background: rgba(9, 8, 12, .8); }
+  dialog button[data-city], #gps { display: block; width: 100%; text-align: left; padding: .75rem .4rem; border-radius: .7rem; }
+  dialog button[data-city]:hover, #gps:hover { background: #221c28; }
+  #gps { border: 1px solid var(--line); margin-bottom: .5rem; }
+  .brand { width: 9rem; display: block; margin: .5rem auto 0; }
+  .sign { width: 100%; margin-top: .4rem; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>ISS</h1>
+      <p class="sub">International Space Station</p>
+      <button id="placeName" type="button">Goiânia</button>
+    </div>
+    <div class="icons">
+      <button id="share" type="button" aria-label="Compartilhar">↗</button>
+      <button id="about" type="button" aria-label="Sobre">☰</button>
+    </div>
+  </header>
+  <nav id="tabs">
+    <button type="button" data-tab="radar">Radar</button>
+    <button type="button" data-tab="detalhes" class="on">Detalhes</button>
+    <button type="button" data-tab="aovivo">Vídeo em direto</button>
+  </nav>
+  <section class="hero">
+    <div><p class="kicker" id="countK">Visível em</p><p class="read" id="countV">—</p></div>
+    <div class="right"><p class="kicker">Duração</p><p class="read" id="durV">—</p></div>
+  </section>
+
+  <section id="pane-detalhes">
+    <p id="when" class="note"></p>
+    <div class="card grid3">
+      <div><p class="kicker">Hora inicial</p><p class="read" id="t0">—</p></div>
+      <div class="mid"><p class="kicker">Duração</p><p class="read" id="td">—</p></div>
+      <div class="right"><p class="kicker">Hora final</p><p class="read" id="t1">—</p></div>
+      <div><p class="kicker">Elev. inicial</p><p class="read">10.0°</p></div>
+      <div class="mid"><p class="kicker">Elev. máxima</p><p class="read" id="em">—</p></div>
+      <div class="right"><p class="kicker">Elev. final</p><p class="read">10.0°</p></div>
+      <div><p class="kicker">Direção inicial</p><p class="read" id="az0">—</p></div>
+      <div class="mid"><p class="kicker">Magnitude</p><p class="read" id="mag">—</p></div>
+      <div class="right"><p class="kicker">Direção final</p><p class="read" id="az1">—</p></div>
+    </div>
+    <p id="note" class="note" hidden></p>
+    <p id="look" class="note"></p>
+    <div class="stage">
+      <canvas id="earth" aria-label="Globo com a órbita da ISS. Arraste para girar."></canvas>
+      <div class="fabs r">
+        <button class="fab" id="toMe" type="button" aria-label="Centralizar em você">◎</button>
+        <button class="fab" id="toIss" type="button" aria-label="Centralizar na estação">✦</button>
+      </div>
+    </div>
+    <h2>Agora</h2>
+    <div class="grid3">
+      <div><p class="kicker">Latitude</p><p class="read" id="lat">—</p></div>
+      <div class="mid"><p class="kicker">Longitude</p><p class="read" id="lon">—</p></div>
+      <div class="right"><p class="kicker">Altitude</p><p class="read" id="alt">—</p></div>
+      <div><p class="kicker">Azimute</p><p class="read" id="az">—</p></div>
+      <div class="mid"><p class="kicker">Elevação</p><p class="read" id="el">—</p></div>
+      <div class="right"><p class="kicker">Distância</p><p class="read" id="rng">—</p></div>
+      <div><p class="kicker">Velocidade</p><p class="read" id="spd">—</p></div>
+      <div class="mid"><p class="kicker">Ascensão reta</p><p class="read" id="ra">—</p></div>
+      <div class="right"><p class="kicker">Declinação</p><p class="read" id="dec">—</p></div>
+      <div><p class="kicker">Hora local</p><p class="read" id="local">—</p></div>
+      <div class="mid"><p class="kicker">Hora UTC</p><p class="read" id="utc">—</p></div>
+      <div class="right"><p class="kicker">Fonte</p><p class="read" id="tleSrc" style="font-size:.7rem">—</p></div>
+    </div>
+    <div class="row"><h2>Dados orbitais (TLE)</h2><button id="copyTle" type="button" style="color:var(--gold)">Copiar</button></div>
+    <pre class="read" id="tle"></pre>
+  </section>
+
+  <section id="pane-radar" hidden>
+    <div class="stage"><canvas id="radar" aria-label="Radar do céu"></canvas></div>
+    <div class="hero">
+      <div><p class="kicker">Direção inicial</p><p class="read" id="rAz">—</p></div>
+      <div class="right"><p class="kicker">Elevação inicial</p><p class="read">10.0°</p></div>
+    </div>
+  </section>
+
+  <section id="pane-video" hidden>
+    <iframe id="yt" title="Vídeo ao vivo da NASA a partir da ISS" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+    <p class="note">Transmissão pública da NASA. Em eclipse a imagem some.</p>
+  </section>
+</div>
+
+<dialog id="sheet">
+  <div class="row"><h2 style="margin:0">Onde você está</h2><button id="closeSheet" type="button" aria-label="Fechar">✕</button></div>
+  <button id="gps" type="button">Usar minha localização</button>
+  <div id="cities"></div>
+</dialog>
+<dialog id="aboutSheet">
+  <div class="row"><h2 style="margin:0">Sobre o Zênite</h2><button id="closeAbout" type="button" aria-label="Fechar">✕</button></div>
+  <img class="brand" alt="Marca de Gabriel Silveira Lima" src="https://cdn.jsdelivr.net/gh/gsilveiralima/zenite@main/public/brand/marca.svg">
+  <img class="sign" alt="Desenvolvido por Gabriel Silveira Lima" src="https://cdn.jsdelivr.net/gh/gsilveiralima/zenite@main/public/brand/assinatura.svg">
+  <p class="note">A ISS dá uma volta na Terra a cada 92 minutos, a cerca de 420 km. A posição sai do modelo SGP4. Este arquivo funciona sozinho no navegador.</p>
+</dialog>
+<script>var satellite=(()=>{var Uo=Object.defineProperty;var yn=Object.getOwnPropertyDescriptor;var bn=Object.getOwnPropertyNames;var Nn=Object.prototype.hasOwnProperty;var Tn=(o,n)=>{for(var s in n)Uo(o,s,{get:n[s],enumerable:!0})},qn=(o,n,s,i)=>{if(n&&typeof n=="object"||typeof n=="function")for(let e of bn(n))!Nn.call(o,e)&&e!==s&&Uo(o,e,{get:()=>n[e],enumerable:!(i=yn(n,e))||i.enumerable});return o};var wn=o=>qn(Uo({},"__esModule",{value:!0}),o);var Un={};Tn(Un,{degreesLat:()=>en,degreesLong:()=>cn,degreesToRadians:()=>sn,ecfToEci:()=>dn,ecfToLookAngles:()=>an,eciToEcf:()=>rn,eciToGeodetic:()=>ln,geodeticToEcf:()=>So,gstime:()=>fo,jday:()=>Xt,propagate:()=>vo,radiansToDegrees:()=>No,shadowFraction:()=>nn,sunPos:()=>on,twoline2satrec:()=>Qo});function Bo(o,n){let s=[31,o%4===0?29:28,31,30,31,30,31,31,30,31,30,31],i=Math.floor(n),e=1,l=0;for(;i>l+s[e-1]&&e<12;)l+=s[e-1],e+=1;let h=e,d=i-l,c=(n-i)*24,r=Math.floor(c);c=(c-r)*60;let p=Math.floor(c),u=(c-p)*60;return{mon:h,day:d,hr:r,minute:p,sec:u}}function Fo(o,n,s,i,e,l,h=0){return 367*o-Math.floor(7*(o+Math.floor((n+9)/12))*.25)+Math.floor(275*n/9)+s+17210135e-1+((h/6e4+l/60+e)/60+i)/24}function Xt(o,n,s,i,e,l,h=0){if(o instanceof Date){let d=o;return Fo(d.getUTCFullYear(),d.getUTCMonth()+1,d.getUTCDate(),d.getUTCHours(),d.getUTCMinutes(),d.getUTCSeconds(),d.getUTCMilliseconds())}return Fo(o,n,s,i,e,l,h)}var K=Math.PI,T=K*2,Zt=K/180,Yo=180/K,jo=1440,On=398600.8,qt=6378.135,Ft=60/Math.sqrt(qt*qt*qt/On),Mo=qt*Ft/60,Ho=1/Ft,Vt=.001082616,Cn=-253881e-11,Vo=-165597e-11,Jt=Cn/Vt,Kt=2/3,zo=1440/(2*K);function yo(o,n){let{e3:s,ee2:i,peo:e,pgho:l,pho:h,pinco:d,plo:c,se2:r,se3:p,sgh2:u,sgh3:L,sgh4:b,sh2:_,sh3:Q,si2:k,si3:q,sl2:j,sl3:U,sl4:$,t:D,xgh2:m,xgh3:z,xgh4:E,xh2:I,xh3:et,xi2:S,xi3:N,xl2:at,xl3:W,xl4:ct,zmol:g,zmos:lt}=o,{init:P,opsmode:H}=n,{ep:mt,inclp:Mt,nodep:y,argpp:tt,mp:F}=n,a,f,ot,V,zt,B,yt,nt,st,C,Z,it,A,w,R,O,M,G,X,Y,J,ft=119459e-10,ht=.01675,pt=.00015835218,dt=.0549;J=lt+ft*D,P==="y"&&(J=lt),Y=J+2*ht*Math.sin(J),M=Math.sin(Y),C=.5*M*M-.25,Z=-.5*M*Math.cos(Y);let wt=r*C+p*Z,Ot=k*C+q*Z,bt=j*C+U*Z+$*M,t=u*C+L*Z+b*M,Ct=_*C+Q*Z;J=g+pt*D,P==="y"&&(J=g),Y=J+2*dt*Math.sin(J),M=Math.sin(Y),C=.5*M*M-.25,Z=-.5*M*Math.cos(Y);let At=i*C+s*Z,Lt=S*C+N*Z,Bt=at*C+W*Z+ct*M,It=m*C+z*Z+E*M,ut=I*C+et*Z;return it=wt+At,R=Ot+Lt,O=bt+Bt,A=t+It,w=Ct+ut,P==="n"&&(it-=e,R-=d,O-=c,A-=l,w-=h,Mt+=R,mt+=it,V=Math.sin(Mt),ot=Math.cos(Mt),Mt>=.2?(w/=V,A-=ot*w,tt+=A,y+=w,F+=O):(B=Math.sin(y),zt=Math.cos(y),a=V*B,f=V*zt,yt=w*zt+R*ot*B,nt=-w*B+R*ot*zt,a+=yt,f+=nt,y%=T,y<0&&H==="a"&&(y+=T),G=F+tt+ot*y,st=O+A-R*y*V,G+=st,X=y,y=Math.atan2(a,f),y<0&&H==="a"&&(y+=T),Math.abs(X-y)>K&&(y<X?y+=T:y-=T),F+=O,tt=G-F-ot*y)),{ep:mt,inclp:Mt,nodep:y,argpp:tt,mp:F}}function Go(o){let{epoch:n,ep:s,argpp:i,tc:e,inclp:l,nodep:h,np:d}=o,c,r,p,u,L,b,_,Q,k,q,j,U,$,D,m,z,E,I,et,S,N,at,W,ct,g,lt,P,H,mt,Mt,y,tt,F,a,f,ot,V,zt,B,yt,nt,st,C,Z,it,A,w,R,O,M,G,X,Y,J,ft,ht,pt,dt,wt,Ot,bt,t,Ct,At=.01675,Lt=.0549,Bt=29864797e-13,It=47968065e-14,ut=.39785416,Qt=.91744867,Nt=.1945905,Dt=-.98088458,Gt=d,xt=s,Tt=Math.sin(h),Ht=Math.cos(h),_t=Math.sin(i),kt=Math.cos(i),vt=Math.sin(l),Rt=Math.cos(l),x=xt*xt,$t=1-x,Ut=Math.sqrt($t),to=0,v=0,eo=0,ro=0,ao=0,Wt=n+18261.5+e/1440,Yt=(4.523602-.00092422029*Wt)%T,gt=Math.sin(Yt),St=Math.cos(Yt),co=.91375164-.03568096*St,io=Math.sqrt(1-co*co),Et=.089683511*gt/io,Pt=Math.sqrt(1-Et*Et),rt=5.8351514+.001944368*Wt,oo=.39785416*gt/io,To=Pt*St+.91744867*Et*gt;oo=Math.atan2(oo,To),oo+=rt-Yt;let qo=Math.cos(oo),wo=Math.sin(oo);S=Nt,N=Dt,ct=Qt,g=ut,at=Ht,W=Tt,j=Bt;let Oo=1/Gt,mo=0;for(;mo<2;)mo+=1,c=S*at+N*ct*W,p=-N*at+S*ct*W,_=-S*W+N*ct*at,Q=N*g,k=N*W+S*ct*at,q=S*g,r=Rt*_+vt*Q,u=Rt*k+vt*q,L=-vt*_+Rt*Q,b=-vt*k+Rt*q,U=c*kt+r*_t,$=p*kt+u*_t,D=-c*_t+r*kt,m=-p*_t+u*kt,z=L*_t,E=b*_t,I=L*kt,et=b*kt,bt=12*U*U-3*D*D,t=24*U*$-6*D*m,Ct=12*$*$-3*m*m,X=3*(c*c+r*r)+bt*x,Y=6*(c*p+r*u)+t*x,J=3*(p*p+u*u)+Ct*x,ft=-6*c*L+x*(-24*U*I-6*D*z),ht=-6*(c*b+p*L)+x*(-24*($*I+U*et)+-6*(D*E+m*z)),pt=-6*p*b+x*(-24*$*et-6*m*E),dt=6*r*L+x*(24*U*z-6*D*I),wt=6*(u*L+r*b)+x*(24*($*z+U*E)-6*(m*I+D*et)),Ot=6*u*b+x*(24*$*E-6*m*et),X=X+X+$t*bt,Y=Y+Y+$t*t,J=J+J+$t*Ct,w=j*Oo,A=-.5*w/Ut,R=w*Ut,it=-15*xt*R,O=U*D+$*m,M=$*D+U*m,G=$*m-U*D,mo===1&&(lt=it,P=A,H=w,mt=R,Mt=O,y=M,tt=G,F=X,a=Y,f=J,ot=ft,V=ht,zt=pt,B=dt,yt=wt,nt=Ot,st=bt,C=t,Z=Ct,S=qo,N=wo,ct=co,g=io,at=Pt*Ht+Et*Tt,W=Tt*Pt-Ht*Et,j=It);let po=(4.7199672+(.2299715*Wt-rt))%T,Co=(6.2565837+.017201977*Wt)%T,Do=2*lt*y,no=2*lt*tt,so=2*P*V,Ro=2*P*(zt-ot),Eo=-2*H*a,Po=-2*H*(f-F),Ao=-2*H*(-21-9*x)*At,lo=2*mt*C,Lo=2*mt*(Z-st),ko=-18*mt*At,ho=-2*P*yt,go=-2*P*(nt-B),xo=2*it*M,Io=2*it*G,_o=2*A*ht,mn=2*A*(pt-ft),pn=-2*w*Y,hn=-2*w*(J-X),xn=-2*w*(-21-9*x)*Lt,fn=2*R*t,un=2*R*(Ct-bt),gn=-18*R*Lt,Mn=-2*A*wt,zn=-2*A*(Ot-dt);return{snodm:Tt,cnodm:Ht,sinim:vt,cosim:Rt,sinomm:_t,cosomm:kt,day:Wt,e3:Io,ee2:xo,em:xt,emsq:x,gam:rt,peo:to,pgho:ro,pho:ao,pinco:v,plo:eo,rtemsq:Ut,se2:Do,se3:no,sgh2:lo,sgh3:Lo,sgh4:ko,sh2:ho,sh3:go,si2:so,si3:Ro,sl2:Eo,sl3:Po,sl4:Ao,s1:it,s2:A,s3:w,s4:R,s5:O,s6:M,s7:G,ss1:lt,ss2:P,ss3:H,ss4:mt,ss5:Mt,ss6:y,ss7:tt,sz1:F,sz2:a,sz3:f,sz11:ot,sz12:V,sz13:zt,sz21:B,sz22:yt,sz23:nt,sz31:st,sz32:C,sz33:Z,xgh2:fn,xgh3:un,xgh4:gn,xh2:Mn,xh3:zn,xi2:_o,xi3:mn,xl2:pn,xl3:hn,xl4:xn,nm:Gt,z1:X,z2:Y,z3:J,z11:ft,z12:ht,z13:pt,z21:dt,z22:wt,z23:Ot,z31:bt,z32:t,z33:Ct,zmol:po,zmos:Co}}function Wo(o){let{cosim:n,argpo:s,s1:i,s2:e,s3:l,s4:h,s5:d,sinim:c,ss1:r,ss2:p,ss3:u,ss4:L,ss5:b,sz1:_,sz3:Q,sz11:k,sz13:q,sz21:j,sz23:U,sz31:$,sz33:D,t:m,tc:z,gsto:E,mo:I,mdot:et,no:S,nodeo:N,nodedot:at,xpidot:W,z1:ct,z3:g,z11:lt,z13:P,z21:H,z23:mt,z31:Mt,z33:y,ecco:tt,eccsq:F}=o,{emsq:a,em:f,argpm:ot,inclm:V,mm:zt,nm:B,nodem:yt,irez:nt,atime:st,d2201:C,d2211:Z,d3210:it,d3222:A,d4410:w,d4422:R,d5220:O,d5232:M,d5421:G,d5433:X,dedt:Y,didt:J,dmdt:ft,dnodt:ht,domdt:pt,del1:dt,del2:wt,del3:Ot,xfact:bt,xlamo:t,xli:Ct,xni:At}=o,Lt,Bt,It,ut,Qt,Nt,Dt,Gt,xt,Tt,Ht,_t,kt,vt,Rt,x,$t,Ut,to,v,eo,ro,ao,Wt,Yt,gt,St,co,io,Et,Pt,rt,oo=17891679e-13,To=21460748e-13,qo=22123015e-14,wo=17891679e-13,Oo=73636953e-16,mo=21765803e-16,po=.0043752690880113,Co=37393792e-14,Do=11428639e-14,no=.00015835218,so=119459e-10;nt=0,B<.0052359877&&B>.0034906585&&(nt=1),B>=.00826&&B<=.00924&&f>=.5&&(nt=2);let Ro=r*so*b,Eo=p*so*(k+q),Po=-so*u*(_+Q-14-6*a),Ao=L*so*($+D-6),lo=-so*p*(j+U);(V<.052359877||V>K-.052359877)&&(lo=0),c!==0&&(lo/=c);let Lo=Ao-n*lo;Y=Ro+i*no*d,J=Eo+e*no*(lt+P),ft=Po-no*l*(ct+g-14-6*a);let ko=h*no*(Mt+y-6),ho=-no*e*(H+mt);(V<.052359877||V>K-.052359877)&&(ho=0),pt=Lo+ko,ht=lo,c!==0&&(pt-=n/c*ho,ht+=ho/c);let go=0,xo=(E+z*po)%T;if(f+=Y*m,V+=J*m,ot+=pt*m,yt+=ht*m,zt+=ft*m,nt!==0){if(Et=(B/Ft)**Kt,nt===2){Pt=n*n;let Io=f;f=tt;let _o=a;a=F,rt=f*a,vt=-.306-(f-.64)*.44,f<=.65?(Rt=3.616-13.247*f+16.29*a,$t=-19.302+117.39*f-228.419*a+156.591*rt,Ut=-18.9068+109.7927*f-214.6334*a+146.5816*rt,to=-41.122+242.694*f-471.094*a+313.953*rt,v=-146.407+841.88*f-1629.014*a+1083.435*rt,eo=-532.114+3017.977*f-5740.032*a+3708.276*rt):(Rt=-72.099+331.819*f-508.738*a+266.724*rt,$t=-346.844+1582.851*f-2415.925*a+1246.113*rt,Ut=-342.585+1554.908*f-2366.899*a+1215.972*rt,to=-1052.797+4758.686*f-7193.992*a+3651.957*rt,v=-3581.69+16178.11*f-24462.77*a+12422.52*rt,f>.715?eo=-5149.66+29936.92*f-54087.36*a+31324.56*rt:eo=1464.74-4664.75*f+3763.64*a),f<.7?(Wt=-919.2277+4988.61*f-9064.77*a+5542.21*rt,ro=-822.71072+4568.6173*f-8491.4146*a+5337.524*rt,ao=-853.666+4690.25*f-8624.77*a+5341.4*rt):(Wt=-37995.78+161616.52*f-229838.2*a+109377.94*rt,ro=-51752.104+218913.95*f-309468.16*a+146349.42*rt,ao=-40023.88+170470.89*f-242699.48*a+115605.82*rt),Yt=c*c,Lt=.75*(1+2*n+Pt),Bt=1.5*Yt,ut=1.875*c*(1-2*n-3*Pt),Qt=-1.875*c*(1+2*n-3*Pt),Dt=35*Yt*Lt,Gt=39.375*Yt*Yt,xt=9.84375*c*(Yt*(1-2*n-5*Pt)+.33333333*(-2+4*n+6*Pt)),Tt=c*(4.92187512*Yt*(-2-4*n+10*Pt)+6.56250012*(1+2*n-3*Pt)),Ht=29.53125*c*(2-8*n+Pt*(-12+8*n+10*Pt)),_t=29.53125*c*(-2-8*n+Pt*(12+8*n-10*Pt)),co=B*B,io=Et*Et,St=3*co*io,gt=St*wo,C=gt*Lt*vt,Z=gt*Bt*Rt,St*=Et,gt=St*Co,it=gt*ut*$t,A=gt*Qt*Ut,St*=Et,gt=2*St*Oo,w=gt*Dt*to,R=gt*Gt*v,St*=Et,gt=St*Do,O=gt*xt*eo,M=gt*Tt*ao,gt=2*St*mo,G=gt*Ht*ro,X=gt*_t*Wt,t=(I+N+N-(xo+xo))%T,bt=et+ft+2*(at+ht-po)-S,f=Io,a=_o}nt===1&&(kt=1+a*(-2.5+.8125*a),$t=1+2*a,x=1+a*(-6+6.60937*a),Lt=.75*(1+n)*(1+n),It=.9375*c*c*(1+3*n)-.75*(1+n),Nt=1+n,Nt=1.875*Nt*Nt*Nt,dt=3*B*B*Et*Et,wt=2*dt*Lt*kt*oo,Ot=3*dt*Nt*x*qo*Et,dt=dt*It*$t*To*Et,t=(I+N+s-xo)%T,bt=et+W+ft+pt+ht-(S+po)),Ct=t,At=S,st=0,B=S+go}return{em:f,argpm:ot,inclm:V,mm:zt,nm:B,nodem:yt,irez:nt,atime:st,d2201:C,d2211:Z,d3210:it,d3222:A,d4410:w,d4422:R,d5220:O,d5232:M,d5421:G,d5433:X,dedt:Y,didt:J,dmdt:ft,dndt:go,dnodt:ht,domdt:pt,del1:dt,del2:wt,del3:Ot,xfact:bt,xlamo:t,xli:Ct,xni:At}}function Zo(o){let n=(o-2451545)/36525,s=-62e-7*n*n*n+.093104*n*n+(876600*3600+8640184812866e-6)*n+67310.54841;return s=s*Zt/240%T,s<0&&(s+=T),s}function fo(o,n,s,i,e,l,h){return o instanceof Date?Zo(Xt(o)):Zo(n!==void 0?Xt(o,n,s,i,e,l,h):o)}function Xo(o){let{ecco:n,epoch:s,inclo:i,opsmode:e}=o,{no:l}=o,h=n*n,d=1-h,c=Math.sqrt(d),r=Math.cos(i),p=r*r,u=(Ft/l)**Kt,L=.75*Vt*(3*p-1)/(c*d),b=L/(u*u),_=u*(1-b*b-b*(1/3+134*b*b/81));b=L/(_*_),l/=1+b;let Q=(Ft/l)**Kt,k=Math.sin(i),q=Q*d,j=1-5*p,U=-j-p-p,$=1/Q,D=q*q,m=Q*(1-n),z="n",E;if(e==="a"){let I=s-7305,et=Math.floor(I+1e-8),S=I-et,N=.017202791694070362,at=1.7321343856509375,W=5075514194322695e-30,ct=N+T;E=(at+N*et+ct*S+I*I*W)%T,E<0&&(E+=T)}else E=fo(s+24332815e-1);return{no:l,method:z,ainv:$,ao:Q,con41:U,con42:j,cosio:r,cosio2:p,eccsq:h,omeosq:d,posq:D,rp:m,rteosq:c,sinio:k,gsto:E}}function Jo(o){let{irez:n,d2201:s,d2211:i,d3210:e,d3222:l,d4410:h,d4422:d,d5220:c,d5232:r,d5421:p,d5433:u,dedt:L,del1:b,del2:_,del3:Q,didt:k,dmdt:q,dnodt:j,domdt:U,argpo:$,argpdot:D,t:m,tc:z,gsto:E,xfact:I,xlamo:et,no:S}=o,{atime:N,em:at,argpm:W,inclm:ct,xli:g,mm:lt,xni:P,nodem:H,nm:mt}=o,Mt=.13130908,y=2.8843198,tt=.37448087,F=5.7686396,a=.95240898,f=1.8014998,ot=1.050833,V=4.4108898,zt=.0043752690880113,B=720,yt=-720,nt=259200,st,C,Z,it,A,w,R,O,M=0,G=0,X=(E+z*zt)%T;if(at+=L*m,ct+=k*m,W+=U*m,H+=j*m,lt+=q*m,n!==0){(N===0||m*N<=0||Math.abs(m)<Math.abs(N))&&(N=0,P=S,g=et),m>0?st=B:st=yt;let Y=381;for(;Y===381;)n!==2?(R=b*Math.sin(g-Mt)+_*Math.sin(2*(g-y))+Q*Math.sin(3*(g-tt)),A=P+I,w=b*Math.cos(g-Mt)+2*_*Math.cos(2*(g-y))+3*Q*Math.cos(3*(g-tt)),w*=A):(O=$+D*N,Z=O+O,C=g+g,R=s*Math.sin(Z+g-F)+i*Math.sin(g-F)+e*Math.sin(O+g-a)+l*Math.sin(-O+g-a)+h*Math.sin(Z+C-f)+d*Math.sin(C-f)+c*Math.sin(O+g-ot)+r*Math.sin(-O+g-ot)+p*Math.sin(O+C-V)+u*Math.sin(-O+C-V),A=P+I,w=s*Math.cos(Z+g-F)+i*Math.cos(g-F)+e*Math.cos(O+g-a)+l*Math.cos(-O+g-a)+c*Math.cos(O+g-ot)+r*Math.cos(-O+g-ot)+2*(h*Math.cos(Z+C-f)+d*Math.cos(C-f)+p*Math.cos(O+C-V)+u*Math.cos(-O+C-V)),w*=A),Math.abs(m-N)>=B?Y=381:(G=m-N,Y=0),Y===381&&(g+=A*st+R*nt,P+=R*st+w*nt,N+=st);mt=P+R*G+w*G*G*.5,it=g+A*G+R*G*G*.5,n!==1?(lt=it-2*H+2*X,M=mt-S):(lt=it-H-W+X,M=mt-S),mt=S+M}return{atime:N,em:at,argpm:W,inclm:ct,xli:g,mm:lt,xni:P,nodem:H,dndt:M,nm:mt}}var jt;(function(o){o[o.None=0]="None",o[o.MeanEccentricityOutOfRange=1]="MeanEccentricityOutOfRange",o[o.MeanMotionBelowZero=2]="MeanMotionBelowZero",o[o.PerturbedEccentricityOutOfRange=3]="PerturbedEccentricityOutOfRange",o[o.SemiLatusRectumBelowZero=4]="SemiLatusRectumBelowZero",o[o.Decayed=6]="Decayed"})(jt||(jt={}));function uo(o,n){let s,i,e,l,h,d,c,r,p,u,L,b,_,Q,k,q,j,U,$,D,m,z,E,I,et,S,N;o.t=n,o.error=jt.None;let W=o.mo+o.mdot*o.t,ct=o.argpo+o.argpdot*o.t,g=o.nodeo+o.nodedot*o.t;p=ct,m=W;let lt=o.t*o.t;if(E=g+o.nodecf*lt,j=1-o.cc1*o.t,U=o.bstar*o.cc4*o.t,$=o.t2cof*lt,o.isimp!==1){c=o.omgcof*o.t;let xt=1+o.eta*Math.cos(W);d=o.xmcof*(xt*xt*xt-o.delmo),q=c+d,m=W+q,p=ct-q,b=lt*o.t,_=b*o.t,j=j-o.d2*lt-o.d3*b-o.d4*_,U+=o.bstar*o.cc5*(Math.sin(m)-o.sinmao),$=$+o.t3cof*b+_*(o.t4cof+o.t*o.t5cof)}o.tempa=j,z=o.no;let P=o.ecco;if(D=o.inclo,o.method==="d"){Q=o.t;let xt={irez:o.irez,d2201:o.d2201,d2211:o.d2211,d3210:o.d3210,d3222:o.d3222,d4410:o.d4410,d4422:o.d4422,d5220:o.d5220,d5232:o.d5232,d5421:o.d5421,d5433:o.d5433,dedt:o.dedt,del1:o.del1,del2:o.del2,del3:o.del3,didt:o.didt,dmdt:o.dmdt,dnodt:o.dnodt,domdt:o.domdt,argpo:o.argpo,argpdot:o.argpdot,t:o.t,tc:Q,gsto:o.gsto,xfact:o.xfact,xlamo:o.xlamo,no:o.no,atime:o.atime,em:P,argpm:p,inclm:D,xli:o.xli,mm:m,xni:o.xni,nodem:E,nm:z},Tt=Jo(xt);({em:P,argpm:p,inclm:D,mm:m,nodem:E,nm:z}=Tt),o.atime=Tt.atime,o.xli=Tt.xli,o.xni=Tt.xni}if(z<=0)return o.error=jt.MeanMotionBelowZero,null;let H=(Ft/z)**Kt*j*j;if(z=Ft/H**1.5,P-=U,P>=1||P<-.001)return o.error=jt.MeanEccentricityOutOfRange,null;P<1e-6&&(P=1e-6),m+=o.no*$,et=m+p+E,E%=T,p%=T,et%=T,m=(et-p-E)%T;let mt={am:H,em:P,im:D,Om:E,om:p,mm:m,nm:z},Mt=Math.sin(D),y=Math.cos(D),tt=P;if(I=D,u=p,N=E,S=m,l=Mt,e=y,o.method==="d"){let xt={inclo:o.inclo,init:"n",ep:tt,inclp:I,nodep:N,argpp:u,mp:S,opsmode:o.operationmode},Tt=yo(o,xt);if({ep:tt,nodep:N,argpp:u,mp:S}=Tt,I=Tt.inclp,I<0&&(I=-I,N+=K,u-=K),tt<0||tt>1)return o.error=jt.PerturbedEccentricityOutOfRange,null}o.method==="d"&&(l=Math.sin(I),e=Math.cos(I),o.aycof=-.5*Jt*l,Math.abs(e+1)>15e-13?o.xlcof=-.25*Jt*l*(3+5*e)/(1+e):o.xlcof=-.25*Jt*l*(3+5*e)/15e-13);let F=tt*Math.cos(u);q=1/(H*(1-tt*tt));let a=tt*Math.sin(u)+q*o.aycof,ot=(S+u+N+q*o.xlcof*F-N)%T;r=ot,k=9999.9;let V=1;for(;Math.abs(k)>=1e-12&&V<=10;)i=Math.sin(r),s=Math.cos(r),k=1-s*F-i*a,k=(ot-a*s+F*i-r)/k,Math.abs(k)>=.95&&(k>0?k=.95:k=-.95),r+=k,V+=1;let zt=F*s+a*i,B=F*i-a*s,yt=F*F+a*a,nt=H*(1-yt);if(nt<0)return o.error=jt.SemiLatusRectumBelowZero,null;let st=H*(1-zt),C=Math.sqrt(H)*B/st,Z=Math.sqrt(nt)/st,it=Math.sqrt(1-yt);q=B/(1+it);let A=H/st*(i-a-F*q),w=H/st*(s-F+a*q);L=Math.atan2(A,w);let R=(w+w)*A,O=1-2*A*A;q=1/nt;let M=.5*Vt*q,G=M*q;o.method==="d"&&(h=e*e,o.con41=3*h-1,o.x1mth2=1-h,o.x7thm1=7*h-1);let X=st*(1-1.5*G*it*o.con41)+.5*M*o.x1mth2*O;if(X<1)return o.error=jt.Decayed,null;L-=.25*G*o.x7thm1*R;let Y=N+1.5*G*e*R,J=I+1.5*G*e*l*O,ft=C-z*M*o.x1mth2*R/Ft,ht=Z+z*M*(o.x1mth2*O+1.5*o.con41)/Ft,pt=Math.sin(L),dt=Math.cos(L),wt=Math.sin(Y),Ot=Math.cos(Y),bt=Math.sin(J),t=Math.cos(J),Ct=-wt*t,At=Ot*t,Lt=Ct*pt+Ot*dt,Bt=At*pt+wt*dt,It=bt*pt,ut=Ct*dt-Ot*pt,Qt=At*dt-wt*pt,Nt=bt*dt,Dt={x:X*Lt*qt,y:X*Bt*qt,z:X*It*qt},Gt={x:(ft*Lt+ht*ut)*Mo,y:(ft*Bt+ht*Qt)*Mo,z:(ft*It+ht*Nt)*Mo};return{position:Dt,velocity:Gt,meanElements:mt}}function Ko(o,n){let{opsmode:s,satn:i,epoch:e,xbstar:l,xecco:h,xargpo:d,xinclo:c,xmo:r,xno:p,xnodeo:u}=n,L,b,_,Q,k,q,j,U,$,D,m,z,E,I,et,S,N,at,W,ct,g,lt,P,H,mt,Mt,y,tt,F,a,f,ot,V,zt,B,yt,nt,st,C,Z,it,A,w,R,O,M,G,X,Y,J,ft,ht,pt,dt,wt,Ot,bt=15e-13,t=o;t.isimp=0,t.method="n",t.aycof=0,t.con41=0,t.cc1=0,t.cc4=0,t.cc5=0,t.d2=0,t.d3=0,t.d4=0,t.delmo=0,t.eta=0,t.argpdot=0,t.omgcof=0,t.sinmao=0,t.t=0,t.t2cof=0,t.t3cof=0,t.t4cof=0,t.t5cof=0,t.x1mth2=0,t.x7thm1=0,t.mdot=0,t.nodedot=0,t.xlcof=0,t.xmcof=0,t.nodecf=0,t.irez=0,t.d2201=0,t.d2211=0,t.d3210=0,t.d3222=0,t.d4410=0,t.d4422=0,t.d5220=0,t.d5232=0,t.d5421=0,t.d5433=0,t.dedt=0,t.del1=0,t.del2=0,t.del3=0,t.didt=0,t.dmdt=0,t.dnodt=0,t.domdt=0,t.e3=0,t.ee2=0,t.peo=0,t.pgho=0,t.pho=0,t.pinco=0,t.plo=0,t.se2=0,t.se3=0,t.sgh2=0,t.sgh3=0,t.sgh4=0,t.sh2=0,t.sh3=0,t.si2=0,t.si3=0,t.sl2=0,t.sl3=0,t.sl4=0,t.gsto=0,t.xfact=0,t.xgh2=0,t.xgh3=0,t.xgh4=0,t.xh2=0,t.xh3=0,t.xi2=0,t.xi3=0,t.xl2=0,t.xl3=0,t.xl4=0,t.xlamo=0,t.zmol=0,t.zmos=0,t.atime=0,t.xli=0,t.xni=0,t.bstar=l,t.ecco=h,t.argpo=d,t.inclo=c,t.mo=r,t.no=p,t.nokozai=p,t.nodeo=u,t.operationmode=s;let Ct=78/qt+1,At=42/qt,Lt=At*At*At*At;t.init="y",t.t=0;let Bt={satn:i,ecco:t.ecco,epoch:e,inclo:t.inclo,no:t.no,method:t.method,opsmode:t.operationmode},It=Xo(Bt),{ao:ut,con42:Qt,cosio:Nt,cosio2:Dt,eccsq:Gt,omeosq:xt,posq:Tt,rp:Ht,rteosq:_t,sinio:kt}=It;if(t.no=It.no,t.con41=It.con41,t.gsto=It.gsto,t.a=(t.no*Ho)**(-2/3),t.alta=t.a*(1+t.ecco)-1,t.altp=t.a*(1-t.ecco)-1,t.error=0,xt>=0||t.no>=0){if(t.isimp=0,Ht<220/qt+1&&(t.isimp=1),y=Ct,g=Lt,at=(Ht-1)*qt,at<156){y=at-78,at<98&&(y=20);let Rt=(120-y)/qt;g=Rt*Rt*Rt*Rt,y=y/qt+1}W=1/Tt,M=1/(ut-y),t.eta=ut*t.ecco*M,z=t.eta*t.eta,m=t.ecco*t.eta,ct=Math.abs(1-z),q=g*M**4,j=q/ct**3.5,Q=j*t.no*(ut*(1+1.5*z+m*(4+z))+.375*Vt*M/ct*t.con41*(8+3*z*(8+z))),t.cc1=t.bstar*Q,k=0,t.ecco>1e-4&&(k=-2*q*M*Jt*t.no*kt/t.ecco),t.x1mth2=1-Dt,t.cc4=2*t.no*j*ut*xt*(t.eta*(2+.5*z)+t.ecco*(.5+2*z)-Vt*M/(ut*ct)*(-3*t.con41*(1-2*m+z*(1.5-.5*m))+.75*t.x1mth2*(2*z-m*(1+z))*Math.cos(2*t.argpo))),t.cc5=2*j*ut*xt*(1+2.75*(z+m)+m*z),U=Dt*Dt,w=1.5*Vt*W*t.no,R=.5*w*Vt*W,O=-.46875*Vo*W*W*t.no,t.mdot=t.no+.5*w*_t*t.con41+.0625*R*_t*(13-78*Dt+137*U),t.argpdot=-.5*w*Qt+.0625*R*(7-114*Dt+395*U)+O*(3-36*Dt+49*U),X=-w*Nt,t.nodedot=X+(.5*R*(4-19*Dt)+2*O*(3-7*Dt))*Nt,G=t.argpdot+t.nodedot,t.omgcof=t.bstar*k*Math.cos(t.argpo),t.xmcof=0,t.ecco>1e-4&&(t.xmcof=-Kt*q*t.bstar/m),t.nodecf=3.5*xt*X*t.cc1,t.t2cof=1.5*t.cc1,Math.abs(Nt+1)>15e-13?t.xlcof=-.25*Jt*kt*(3+5*Nt)/(1+Nt):t.xlcof=-.25*Jt*kt*(3+5*Nt)/bt,t.aycof=-.5*Jt*kt;let vt=1+t.eta*Math.cos(t.mo);if(t.delmo=vt*vt*vt,t.sinmao=Math.sin(t.mo),t.x7thm1=7*Dt-1,2*K/t.no>=225){t.method="d",t.isimp=1,it=0,et=t.inclo;let Rt={epoch:e,ep:t.ecco,argpp:t.argpo,tc:it,inclp:t.inclo,nodep:t.nodeo,np:t.no,e3:t.e3,ee2:t.ee2,peo:t.peo,pgho:t.pgho,pho:t.pho,pinco:t.pinco,plo:t.plo,se2:t.se2,se3:t.se3,sgh2:t.sgh2,sgh3:t.sgh3,sgh4:t.sgh4,sh2:t.sh2,sh3:t.sh3,si2:t.si2,si3:t.si3,sl2:t.sl2,sl3:t.sl3,sl4:t.sl4,xgh2:t.xgh2,xgh3:t.xgh3,xgh4:t.xgh4,xh2:t.xh2,xh3:t.xh3,xi2:t.xi2,xi3:t.xi3,xl2:t.xl2,xl3:t.xl3,xl4:t.xl4,zmol:t.zmol,zmos:t.zmos},x=Go(Rt);t.e3=x.e3,t.ee2=x.ee2,t.peo=x.peo,t.pgho=x.pgho,t.pho=x.pho,t.pinco=x.pinco,t.plo=x.plo,t.se2=x.se2,t.se3=x.se3,t.sgh2=x.sgh2,t.sgh3=x.sgh3,t.sgh4=x.sgh4,t.sh2=x.sh2,t.sh3=x.sh3,t.si2=x.si2,t.si3=x.si3,t.sl2=x.sl2,t.sl3=x.sl3,t.sl4=x.sl4,{sinim:b,cosim:L,em:$,emsq:D,s1:lt,s2:P,s3:H,s4:mt,s5:Mt,ss1:tt,ss2:F,ss3:a,ss4:f,ss5:ot,sz1:V,sz3:zt,sz11:B,sz13:yt,sz21:nt,sz23:st,sz31:C,sz33:Z}=x,t.xgh2=x.xgh2,t.xgh3=x.xgh3,t.xgh4=x.xgh4,t.xh2=x.xh2,t.xh3=x.xh3,t.xi2=x.xi2,t.xi3=x.xi3,t.xl2=x.xl2,t.xl3=x.xl3,t.xl4=x.xl4,t.zmol=x.zmol,t.zmos=x.zmos,{nm:N,z1:Y,z3:J,z11:ft,z13:ht,z21:pt,z23:dt,z31:wt,z33:Ot}=x;let $t={inclo:et,init:t.init,ep:t.ecco,inclp:t.inclo,nodep:t.nodeo,argpp:t.argpo,mp:t.mo,opsmode:t.operationmode},Ut=yo(t,$t);t.ecco=Ut.ep,t.inclo=Ut.inclp,t.nodeo=Ut.nodep,t.argpo=Ut.argpp,t.mo=Ut.mp,E=0,I=0,S=0;let to={cosim:L,emsq:D,argpo:t.argpo,s1:lt,s2:P,s3:H,s4:mt,s5:Mt,sinim:b,ss1:tt,ss2:F,ss3:a,ss4:f,ss5:ot,sz1:V,sz3:zt,sz11:B,sz13:yt,sz21:nt,sz23:st,sz31:C,sz33:Z,t:t.t,tc:it,gsto:t.gsto,mo:t.mo,mdot:t.mdot,no:t.no,nodeo:t.nodeo,nodedot:t.nodedot,xpidot:G,z1:Y,z3:J,z11:ft,z13:ht,z21:pt,z23:dt,z31:wt,z33:Ot,ecco:t.ecco,eccsq:Gt,em:$,argpm:E,inclm:et,mm:S,nm:N,nodem:I,irez:t.irez,atime:t.atime,d2201:t.d2201,d2211:t.d2211,d3210:t.d3210,d3222:t.d3222,d4410:t.d4410,d4422:t.d4422,d5220:t.d5220,d5232:t.d5232,d5421:t.d5421,d5433:t.d5433,dedt:t.dedt,didt:t.didt,dmdt:t.dmdt,dnodt:t.dnodt,domdt:t.domdt,del1:t.del1,del2:t.del2,del3:t.del3,xfact:t.xfact,xlamo:t.xlamo,xli:t.xli,xni:t.xni},v=Wo(to);t.irez=v.irez,t.atime=v.atime,t.d2201=v.d2201,t.d2211=v.d2211,t.d3210=v.d3210,t.d3222=v.d3222,t.d4410=v.d4410,t.d4422=v.d4422,t.d5220=v.d5220,t.d5232=v.d5232,t.d5421=v.d5421,t.d5433=v.d5433,t.dedt=v.dedt,t.didt=v.didt,t.dmdt=v.dmdt,t.dnodt=v.dnodt,t.domdt=v.domdt,t.del1=v.del1,t.del2=v.del2,t.del3=v.del3,t.xfact=v.xfact,t.xlamo=v.xlamo,t.xli=v.xli,t.xni=v.xni}t.isimp!==1&&(_=t.cc1*t.cc1,t.d2=4*ut*M*_,A=t.d2*M*t.cc1/3,t.d3=(17*ut+y)*A,t.d4=.5*A*ut*M*(221*ut+31*y)*t.cc1,t.t3cof=t.d2+2*_,t.t4cof=.25*(3*t.d3+t.cc1*(12*t.d2+10*_)),t.t5cof=.2*(3*t.d4+12*t.cc1*t.d3+6*t.d2*t.d2+15*_*(2*t.d2+_)))}uo(t,0),t.init="n"}function Dn(o,n){Ko(o,{opsmode:n,satn:o.satnum,epoch:o.jdsatepoch-24332815e-1,xbstar:o.bstar,xecco:o.ecco,xargpo:o.argpo,xinclo:o.inclo,xmo:o.mo,xno:o.no,xnodeo:o.nodeo})}function Qo(o,n){let e=o.substring(2,7),l=Number(o.substring(18,20)),h=Number(o.substring(20,32)),d=Number(o.substring(33,43)),c=+`${o.substring(44,45)}.${o.substring(45,50)}E${o.substring(50,52)}`,r=+`${o.substring(53,54)}.${o.substring(54,59)}E${o.substring(59,61)}`,p=Number(n.substring(8,16))*Zt,u=Number(n.substring(17,25))*Zt,L=+`.${n.substring(26,33).replace(/\s/g,"0")}`,b=Number(n.substring(34,42))*Zt,_=Number(n.substring(43,51))*Zt,Q=Number(n.substring(52,63))/zo;d/=zo*1440,c/=zo*1440*1440;let k=l<57?l+2e3:l+1900,q=Bo(k,h),{mon:j,day:U,hr:$,minute:D,sec:m}=q,z=Xt(k,j,U,$,D,m),E={error:0,satnum:e,epochyr:l,epochdays:h,ndot:d,nddot:c,bstar:r,inclo:p,nodeo:u,ecco:L,argpo:b,mo:_,no:Q,jdsatepoch:z};return Dn(E,"i"),E}var tn=o=>o.tempa<=0;function vo(o,...n){let s=n.at(-1),i=typeof s=="object"&&!(s instanceof Date)?s:void 0,e=i?n.slice(0,-1):n,h=(Xt(...e)-o.jdsatepoch)*jo,d=uo(o,h);return i?.communityDecayCheckEnabled&&d&&tn(o)?(o.error=jt.Decayed,null):d}function on(o){let n=(o-2451545)/36525,s=(280.46+36000.77*n)%360,i=(357.5277233+35999.05034*n)*Zt%T;i<0&&(i+=T);let e=(s+1.914666471*Math.sin(i)+.019994643*Math.sin(2*i))%360*Zt,l=(23.439291-.0130042*n)*Zt,h=1.000140612-.016708617*Math.cos(i)-139589e-9*Math.cos(2*i),d={x:h*Math.cos(e),y:h*Math.cos(l)*Math.sin(e),z:h*Math.sin(l)*Math.sin(e)},c=Math.atan(Math.cos(l)*Math.tan(e)),r=e;r<0&&(r+=T);let p=c;Math.abs(r-p)>K*.5&&(p+=.5*K*Math.round((r-c)/(.5*K)));let u=Math.asin(Math.sin(l)*Math.sin(e));return{rsun:d,rtasc:p,decl:u}}var Rn=695700,En=14959787069098932e-8;function $o(o){return Math.sqrt(o[0]*o[0]+o[1]*o[1]+o[2]*o[2])}function Pn(o,n){return o[0]*n[0]+o[1]*n[1]+o[2]*n[2]}function An(o){return[-o[0],-o[1],-o[2]]}function Ln(o){let n=$o(o);return[o[0]/n,o[1]/n,o[2]/n]}function kn(o,n){return[o[0]*n,o[1]*n,o[2]*n]}function bo(o,n,s){return Math.max(n,Math.min(s,o))}function nn(o,n){let s=kn([o.x,o.y,o.z],En),i=Ln(An(s)),e=[n.x,n.y,n.z],l=$o(e),h=Pn(e,i);if(h<=0)return 0;let d=Math.asin(qt/l),c=Math.asin(Rn/$o(s)),r=Math.acos(bo(h/l,-1,1));if(r<=d-c)return 1;if(r>=d+c)return 0;let p=c*c*Math.acos(bo((r*r+c*c-d*d)/(2*r*c),-1,1)),u=d*d*Math.acos(bo((r*r+d*d-c*c)/(2*r*d),-1,1)),L=.5*Math.sqrt(Math.max(0,(-r+c+d)*(r+c-d)*(r-c+d)*(r+c+d))),b=p+u-L,_=Math.PI*c*c;return bo(b/_,0,1)}function No(o){return o*Yo}function sn(o){return o*Zt}function en(o){if(o<-K/2||o>K/2)throw new RangeError("Latitude radians must be in range [-pi/2; pi/2].");return No(o)}function cn(o){if(o<-K||o>K)throw new RangeError("Longitude radians must be in range [-pi; pi].");return No(o)}function So({longitude:o,latitude:n,height:s}){let l=(6378.137-6356.7523142)/6378.137,h=2*l-l*l,d=6378.137/Math.sqrt(1-h*(Math.sin(n)*Math.sin(n))),c=(d+s)*Math.cos(n)*Math.cos(o),r=(d+s)*Math.cos(n)*Math.sin(o),p=(d*(1-h)+s)*Math.sin(n);return{x:c,y:r,z:p}}function ln(o,n){let i=6356.7523142,e=Math.sqrt(o.x*o.x+o.y*o.y),l=(6378.137-i)/6378.137,h=2*l-l*l,d=((Math.atan2(o.y,o.x)-n+K)%T+T)%T-K,c=20,r=1e-12,p=0,u=Math.atan2(o.z,e),L;do{L=u;let q=Math.sin(u),j=1/Math.sqrt(1-h*(q*q));u=Math.atan2(o.z+6378.137*j*h*q,e)}while(Math.abs(u-L)>r&&++p<c);let b=Math.sin(u),_=Math.cos(u),Q=1/Math.sqrt(1-h*(b*b)),k=e*_+o.z*b-6378.137/Q;return{longitude:d,latitude:u,height:k}}function dn(o,n){let s=o.x*Math.cos(n)-o.y*Math.sin(n),i=o.x*Math.sin(n)+o.y*Math.cos(n),e=o.z;return{x:s,y:i,z:e}}function rn(o,n){let s=o.x*Math.cos(n)+o.y*Math.sin(n),i=o.x*-Math.sin(n)+o.y*Math.cos(n),{z:e}=o;return{x:s,y:i,z:e}}function In(o,n){let{longitude:s,latitude:i}=o,e=So(o),l=n.x-e.x,h=n.y-e.y,d=n.z-e.z,c=Math.sin(i)*Math.cos(s)*l+Math.sin(i)*Math.sin(s)*h-Math.cos(i)*d,r=-Math.sin(s)*l+Math.cos(s)*h,p=Math.cos(i)*Math.cos(s)*l+Math.cos(i)*Math.sin(s)*h+Math.sin(i)*d;return{topS:c,topE:r,topZ:p}}function _n(o){let{topS:n,topE:s,topZ:i}=o,e=Math.sqrt(n*n+s*s+i*i),l=Math.asin(i/e);return{azimuth:Math.atan2(-s,n)+K,elevation:l,rangeSat:e}}function an(o,n){let s=In(o,n);return _n(s)}return wn(Un);})();
+</script>
+<script>/* Zênite — previsão da ISS. Espera o global `satellite` (SGP4). */
+var Z = (() => {
+  const EL_LIMIT = 10;
+  const STEP_MS = 20_000;
+  const RAD2DEG = 180 / Math.PI;
+  const ROSE = ["N", "NNE", "NE", "ENE", "L", "ESE", "SE", "SSE", "S", "SSO", "SO", "OSO", "O", "ONO", "NO", "NNO"];
+  const SPOKEN = {
+    N: "o norte", NNE: "o nornordeste", NE: "o nordeste", ENE: "o lés-nordeste",
+    L: "o leste", ESE: "o lés-sudeste", SE: "o sudeste", SSE: "o sul-sudeste",
+    S: "o sul", SSO: "o sul-sudoeste", SO: "o sudoeste", OSO: "o oés-sudoeste",
+    O: "o oeste", ONO: "o oés-noroeste", NO: "o noroeste", NNO: "o nornoroeste",
+  };
+  const PLACES = [
+    { name: "Goiânia", lat: -16.6869, lon: -49.2648, altM: 749 },
+    { name: "Brasília", lat: -15.7939, lon: -47.8828, altM: 1172 },
+    { name: "São Paulo", lat: -23.5505, lon: -46.6333, altM: 760 },
+    { name: "Rio de Janeiro", lat: -22.9068, lon: -43.1729, altM: 11 },
+    { name: "Belo Horizonte", lat: -19.9167, lon: -43.9345, altM: 858 },
+    { name: "Salvador", lat: -12.9777, lon: -38.5016, altM: 8 },
+    { name: "Fortaleza", lat: -3.7172, lon: -38.5433, altM: 21 },
+    { name: "Recife", lat: -8.0476, lon: -34.877, altM: 4 },
+    { name: "Manaus", lat: -3.119, lon: -60.0217, altM: 92 },
+    { name: "Belém", lat: -1.4558, lon: -48.4902, altM: 10 },
+    { name: "Curitiba", lat: -25.4284, lon: -49.2733, altM: 935 },
+    { name: "Porto Alegre", lat: -30.0346, lon: -51.2177, altM: 10 },
+    { name: "Cuiabá", lat: -15.601, lon: -56.0974, altM: 165 },
+    { name: "Campo Grande", lat: -20.4697, lon: -54.6201, altM: 532 },
+  ];
+  const FALLBACK = {
+    name: "ISS (ZARYA)",
+    line1: "1 25544U 98067A   26364.86035738  .00009442  00000+0  17273-3 0  9992",
+    line2: "2 25544  51.6327  46.6228 0006380 185.8291 174.2624 15.50071502602241",
+  };
+
+  const gd = (obs) => ({
+    longitude: satellite.degreesToRadians(obs.lon),
+    latitude: satellite.degreesToRadians(obs.lat),
+    height: obs.altM / 1000,
+  });
+  const satrecOf = (a, b) => satellite.twoline2satrec(a.trim(), b.trim());
+
+  function elevationDeg(satrec, obs, t) {
+    const pv = satellite.propagate(satrec, new Date(t));
+    if (!pv?.position) return null;
+    const ecf = satellite.eciToEcf(pv.position, satellite.gstime(new Date(t)));
+    return satellite.radiansToDegrees(satellite.ecfToLookAngles(obs, ecf).elevation);
+  }
+
+  function refineCrossing(satrec, obs, tLo, tHi, rising) {
+    let lo = tLo, hi = tHi;
+    for (let i = 0; i < 16; i++) {
+      const mid = (lo + hi) / 2;
+      const el = elevationDeg(satrec, obs, mid);
+      if (el == null) return mid;
+      if (rising) { if (el < EL_LIMIT) lo = mid; else hi = mid; }
+      else if (el > EL_LIMIT) lo = mid;
+      else hi = mid;
+    }
+    return (lo + hi) / 2;
+  }
+
+  function sunContext(date, obs) {
+    const sun = satellite.sunPos(satellite.jday(date));
+    const gmst = satellite.gstime(date);
+    const ha = gmst + obs.longitude - sun.rtasc;
+    const lat = obs.latitude;
+    const sinEl = Math.sin(lat) * Math.sin(sun.decl) + Math.cos(lat) * Math.cos(sun.decl) * Math.cos(ha);
+    return { sun, gmst, sunEl: Math.asin(Math.max(-1, Math.min(1, sinEl))) * RAD2DEG };
+  }
+
+  function issMagnitude(rangeKm, phaseRad, shadow) {
+    const lit = 1 - Math.min(1, Math.max(0, shadow));
+    if (lit < 0.45) return null;
+    const phaseDeg = phaseRad * RAD2DEG;
+    const base = -2.4 + 5 * Math.log10(rangeKm / 1000) + 0.0045 * phaseDeg;
+    const dim = lit < 0.98 ? -2.5 * Math.log10(lit) : 0;
+    return base + dim;
+  }
+
+  function sampleAt(satrec, obs, t) {
+    const date = new Date(t);
+    const pv = satellite.propagate(satrec, date);
+    if (!pv?.position || !pv.velocity) return null;
+    const { sun, gmst, sunEl } = sunContext(date, obs);
+    const ecf = satellite.eciToEcf(pv.position, gmst);
+    const look = satellite.ecfToLookAngles(obs, ecf);
+    const geo = satellite.eciToGeodetic(pv.position, gmst);
+    const shadow = satellite.shadowFraction(sun.rsun, pv.position);
+    const obsEci = satellite.ecfToEci(satellite.geodeticToEcf(obs), gmst);
+    const vx = obsEci.x - pv.position.x, vy = obsEci.y - pv.position.y, vz = obsEci.z - pv.position.z;
+    const magv = Math.hypot(vx, vy, vz);
+    const su = Math.hypot(sun.rsun.x, sun.rsun.y, sun.rsun.z) || 1;
+    const cos = (vx * sun.rsun.x + vy * sun.rsun.y + vz * sun.rsun.z) / (magv * su);
+    const phase = Math.acos(Math.max(-1, Math.min(1, cos)));
+    const { x, y, z } = pv.position;
+    const r = Math.hypot(x, y, z) || 1;
+    let ra = Math.atan2(y, x);
+    if (ra < 0) ra += Math.PI * 2;
+    return {
+      t,
+      az: (satellite.radiansToDegrees(look.azimuth) + 360) % 360,
+      el: satellite.radiansToDegrees(look.elevation),
+      rangeKm: look.rangeSat,
+      lat: satellite.degreesLat(geo.latitude),
+      lon: satellite.degreesLong(geo.longitude),
+      altKm: geo.height,
+      sunlit: shadow < 0.5,
+      mag: issMagnitude(look.rangeSat, phase, shadow),
+      sunEl,
+      speedKms: Math.hypot(pv.velocity.x, pv.velocity.y, pv.velocity.z),
+      raHours: (ra * 12) / Math.PI,
+      decDeg: Math.asin(z / r) * RAD2DEG,
+    };
+  }
+
+  function buildPass(satrec, obs, aos, los) {
+    const points = [];
+    let peak = aos, maxEl = -90, maxLitEl = null, brightest = null, twilight = false;
+    for (let t = aos; t <= los + 1000; t += 5000) {
+      const s = sampleAt(satrec, obs, Math.min(t, los));
+      if (!s) continue;
+      points.push(s);
+      if (s.el > maxEl) { maxEl = s.el; peak = s.t; }
+      const skyDark = s.sunEl < -3;
+      if (s.mag != null && s.sunlit && skyDark && s.el >= EL_LIMIT - 0.2) {
+        if (maxLitEl == null || s.el > maxLitEl) maxLitEl = s.el;
+        if (!brightest || s.mag < brightest.mag) {
+          brightest = { t: s.t, mag: s.mag, el: s.el, az: s.az };
+          twilight = s.sunEl > -6;
+        }
+      }
+    }
+    if (!brightest || points.length < 2) return null;
+    let bestT = peak, bestEl = maxEl;
+    for (let t = peak - 8000; t <= peak + 8000; t += 400) {
+      const el = elevationDeg(satrec, obs, t);
+      if (el != null && el > bestEl) { bestEl = el; bestT = t; }
+    }
+    const a = sampleAt(satrec, obs, aos);
+    const b = sampleAt(satrec, obs, los);
+    return {
+      aos, los, peak: bestT, maxEl: bestEl,
+      aosAz: a?.az ?? points[0].az, losAz: b?.az ?? points[points.length - 1].az,
+      brightest, maxLitEl, twilight, points,
+    };
+  }
+
+  function findPasses(line1, line2, observer, fromMs, days = 10) {
+    const satrec = satrecOf(line1, line2);
+    const obs = gd(observer);
+    const end = fromMs + days * 86_400_000;
+    const passes = [];
+    let prevT = fromMs;
+    let prevEl = elevationDeg(satrec, obs, fromMs);
+    let open = null;
+    if (prevEl == null) return passes;
+    for (let t = fromMs + STEP_MS; t <= end && passes.length < 12; t += STEP_MS) {
+      const el = elevationDeg(satrec, obs, t);
+      if (el == null || prevEl == null) { prevT = t; prevEl = el; open = null; continue; }
+      if (open == null && prevEl < EL_LIMIT && el >= EL_LIMIT) open = refineCrossing(satrec, obs, prevT, t, true);
+      if (open != null && prevEl >= EL_LIMIT && el < EL_LIMIT) {
+        const los = refineCrossing(satrec, obs, prevT, t, false);
+        if (los > open + 30_000) {
+          const pass = buildPass(satrec, obs, open, los);
+          if (pass && pass.maxEl >= EL_LIMIT) passes.push(pass);
+        }
+        open = null;
+      }
+      prevT = t; prevEl = el;
+    }
+    return passes;
+  }
+
+  function sampleLive(line1, line2, observer, date) {
+    const s = sampleAt(satrecOf(line1, line2), gd(observer), date.getTime());
+    if (!s) return null;
+    return { ...s, mag: s.el > 0 ? s.mag : null };
+  }
+
+  function groundTrack(line1, line2, fromMs, minutes = 96) {
+    const satrec = satrecOf(line1, line2);
+    const pts = [];
+    const end = fromMs + minutes * 60_000;
+    for (let t = fromMs; t <= end; t += 60_000) {
+      const date = new Date(t);
+      const pv = satellite.propagate(satrec, date);
+      if (!pv?.position) continue;
+      const gmst = satellite.gstime(date);
+      const geo = satellite.eciToGeodetic(pv.position, gmst);
+      const sun = satellite.sunPos(satellite.jday(date));
+      pts.push({
+        lat: satellite.degreesLat(geo.latitude),
+        lon: satellite.degreesLong(geo.longitude),
+        sunlit: satellite.shadowFraction(sun.rsun, pv.position) < 0.5,
+      });
+    }
+    return pts;
+  }
+
+  function subsolar(date) {
+    const sun = satellite.sunPos(satellite.jday(date));
+    const gmst = satellite.gstime(date);
+    const au = 149_597_870.7;
+    const geo = satellite.eciToGeodetic({ x: sun.rsun.x * au, y: sun.rsun.y * au, z: sun.rsun.z * au }, gmst);
+    return { lat: satellite.degreesLat(geo.latitude), lon: satellite.degreesLong(geo.longitude) };
+  }
+
+  function zone() {
+    try { return Intl.DateTimeFormat().resolvedOptions().timeZone || "America/Sao_Paulo"; }
+    catch { return "America/Sao_Paulo"; }
+  }
+  function parts(ms, z, opts) {
+    return new Intl.DateTimeFormat("pt-BR", { timeZone: z, hourCycle: "h23", ...opts }).formatToParts(new Date(ms));
+  }
+  function get(ps, type) { return ps.find((p) => p.type === type)?.value ?? ""; }
+  function clock(ms, z = zone()) {
+    const ps = parts(ms, z, { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+    return `${get(ps, "hour")}:${get(ps, "minute")}:${get(ps, "second")}`;
+  }
+  function dayLabel(ms, z = zone()) {
+    const d = new Date(ms);
+    const wd = new Intl.DateTimeFormat("pt-BR", { timeZone: z, weekday: "short" }).format(d).replace(".", "");
+    const day = new Intl.DateTimeFormat("pt-BR", { timeZone: z, day: "numeric" }).format(d);
+    const month = new Intl.DateTimeFormat("pt-BR", { timeZone: z, month: "short" }).format(d).replace(".", "");
+    return `${wd}., ${day} de ${month}.`;
+  }
+  function duration(ms) {
+    const s = Math.max(0, Math.round(ms / 1000));
+    return `${Math.floor(s / 60)}m ${String(s % 60).padStart(2, "0")}s`;
+  }
+  function countdown(ms) {
+    const s = Math.max(0, Math.floor(ms / 1000));
+    const d = Math.floor(s / 86400);
+    const h = Math.floor((s % 86400) / 3600);
+    const m = Math.floor((s % 3600) / 60);
+    const sec = s % 60;
+    if (d > 0) return `${d}d ${h}h ${m}m ${sec}s`;
+    if (h > 0) return `${h}h ${m}m ${sec}s`;
+    return `${m}m ${sec}s`;
+  }
+  function rose(deg) { const d = (deg % 360 + 360) % 360; return ROSE[Math.round(d / 22.5) % 16]; }
+  function bearing(deg, digits = 1) {
+    const d = (deg % 360 + 360) % 360;
+    return `${rose(d)} (${d.toFixed(digits)}°)`;
+  }
+  function signed(value, digits) {
+    const abs = Math.abs(value).toFixed(digits);
+    return value < 0 ? `−${abs}°` : `${abs}°`;
+  }
+  function mag(n) { return n < 0 ? `−${Math.abs(n).toFixed(1)}` : n.toFixed(1); }
+  function ra(hours) {
+    let h = ((hours % 24) + 24) % 24;
+    let H = Math.floor(h);
+    let mFloat = (h - H) * 60;
+    let M = Math.floor(mFloat);
+    let S = Math.round((mFloat - M) * 60);
+    if (S === 60) { S = 0; M += 1; }
+    if (M === 60) { M = 0; H = (H + 1) % 24; }
+    return `${H}h ${String(M).padStart(2, "0")}m ${String(S).padStart(2, "0")}s`;
+  }
+
+  return {
+    PLACES, FALLBACK, findPasses, sampleLive, groundTrack, subsolar,
+    clock, dayLabel, duration, countdown, bearing, signed, mag, ra, rose, SPOKEN,
+  };
+})();
+</script>
+<script>(() => {
+  const ASSET = "https://cdn.jsdelivr.net/gh/gsilveiralima/zenite@main/public";
+  const $ = (id) => document.getElementById(id);
+  let place = loadPlace();
+  let tab = "detalhes";
+  let tle = { ...Z.FALLBACK, source: "fallback", fetchedAt: 0 };
+  let passes = [];
+  let selected = null;
+  let now = Date.now();
+  let live = null;
+  let track = [];
+  let center = { lat: place.lat, lon: place.lon };
+  let mode = "globe";
+  let tex = null;
+
+  function loadPlace() {
+    try {
+      const raw = localStorage.getItem("zenite-place");
+      if (raw) {
+        const saved = JSON.parse(raw);
+        if (Number.isFinite(saved.lat) && Number.isFinite(saved.lon)) return saved;
+      }
+    } catch { /* ignore */ }
+    return { ...Z.PLACES[0] };
+  }
+
+  function savePlace(next) {
+    place = next;
+    center = { lat: next.lat, lon: next.lon };
+    localStorage.setItem("zenite-place", JSON.stringify(next));
+    compute();
+    paint.earth = true;
+    paint();
+  }
+
+  function compute() {
+    now = Date.now();
+    passes = Z.findPasses(tle.line1, tle.line2, place, now, 10);
+    if (!passes.some((p) => p.aos === selected && p.los > now)) {
+      selected = (passes.find((p) => p.los > now) || passes[0])?.aos ?? null;
+    }
+    live = Z.sampleLive(tle.line1, tle.line2, place, new Date(now));
+    track = Z.groundTrack(tle.line1, tle.line2, now - 8 * 60_000, 100);
+  }
+
+  function currentPass() {
+    return passes.find((p) => p.aos === selected) || passes[0] || null;
+  }
+
+  function paint() {
+    const pass = currentPass();
+    const active = pass && now >= pass.aos && now <= pass.los;
+    $("placeName").textContent = place.name;
+    $("countK").textContent = active ? "Ainda visível" : "Visível em";
+    $("countV").textContent = !pass ? "—" : active ? Z.countdown(pass.los - now) : now > pass.los ? "passou" : Z.countdown(pass.aos - now);
+    $("durV").textContent = pass ? Z.duration(pass.los - pass.aos) : "—";
+    $("when").textContent = pass ? Z.dayLabel(pass.aos) : "";
+    if (pass) {
+      $("t0").textContent = Z.clock(pass.aos);
+      $("td").textContent = Z.duration(pass.los - pass.aos);
+      $("t1").textContent = Z.clock(pass.los);
+      $("em").textContent = `${pass.maxEl.toFixed(1)}°`;
+      $("az0").textContent = Z.bearing(pass.aosAz);
+      $("mag").textContent = pass.brightest ? Z.mag(pass.brightest.mag) : "—";
+      $("az1").textContent = Z.bearing(pass.losAz);
+      $("look").textContent = `Olhe para ${Z.SPOKEN[Z.rose(pass.aosAz)] || "o horizonte"}, um punho acima do horizonte. Ela cruza em linha reta, sem piscar.`;
+      const shadow = pass.brightest && pass.maxLitEl != null && pass.maxEl - pass.maxLitEl > 8;
+      $("note").hidden = !shadow && !pass.twilight;
+      $("note").textContent = shadow
+        ? `O pico de ${Math.round(pass.maxEl)}° cai na sombra da Terra. Ela acende por volta das ${Z.clock(pass.brightest.t).slice(0, 5)}, já a ${Math.round(pass.brightest.el)}°.`
+        : pass.twilight ? "Crepúsculo: o céu ainda não está totalmente escuro." : "";
+    }
+    if (live) {
+      $("lat").textContent = Z.signed(live.lat, 4);
+      $("lon").textContent = Z.signed(live.lon, 4);
+      $("alt").textContent = `${Math.round(live.altKm)} km`;
+      $("az").textContent = Z.bearing(live.az);
+      $("el").textContent = Z.signed(live.el, 1);
+      $("rng").textContent = `${Math.round(live.rangeKm)} km`;
+      $("spd").textContent = `${live.speedKms.toFixed(1)} km/s`;
+      $("ra").textContent = Z.ra(live.raHours);
+      $("dec").textContent = Z.signed(live.decDeg, 1);
+      $("local").textContent = Z.clock(now);
+      $("utc").textContent = `${Z.clock(now, "UTC")}Z`;
+    }
+    $("tleSrc").textContent = tle.source === "live" ? "Atualizado agora" : "Cópia local";
+    $("tle").textContent = `${tle.line1}\n${tle.line2}`;
+    $("rAz").textContent = pass ? Z.bearing(pass.aosAz, 0) : "—";
+    document.querySelectorAll("[data-tab]").forEach((b) => b.classList.toggle("on", b.dataset.tab === tab));
+    $("pane-detalhes").hidden = tab !== "detalhes";
+    $("pane-radar").hidden = tab !== "radar";
+    $("pane-video").hidden = tab !== "aovivo";
+    if (tab === "radar") drawRadar(pass);
+    if (tab === "detalhes" && paint.earth) drawEarth(pass);
+    paint.earth = false;
+  }
+
+  function polar(az, el, r, cx, cy) {
+    const rho = ((90 - Math.max(0, Math.min(90, el))) / 90) * r;
+    const theta = ((az - 90) * Math.PI) / 180;
+    return { x: cx + rho * Math.cos(theta), y: cy + rho * Math.sin(theta) };
+  }
+
+  function drawRadar(pass) {
+    const canvas = $("radar");
+    const css = canvas.clientWidth || 320;
+    const dpr = Math.min(2, devicePixelRatio || 1);
+    canvas.width = Math.round(css * dpr);
+    canvas.height = canvas.width;
+    const ctx = canvas.getContext("2d");
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const cx = css / 2, cy = css / 2, r = css * 0.38;
+    ctx.clearRect(0, 0, css, css);
+    ctx.strokeStyle = "rgba(228,177,92,.4)";
+    ctx.lineWidth = 1;
+    for (const el of [0, 30, 60]) {
+      ctx.beginPath();
+      ctx.arc(cx, cy, ((90 - el) / 90) * r, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+    ctx.beginPath();
+    ctx.moveTo(cx, cy - r); ctx.lineTo(cx, cy + r);
+    ctx.moveTo(cx - r, cy); ctx.lineTo(cx + r, cy);
+    ctx.stroke();
+    ctx.fillStyle = "#7d7468";
+    ctx.font = "500 12px Outfit, sans-serif";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText("N", cx, cy - r - 14);
+    ctx.fillText("S", cx, cy + r + 14);
+    ctx.fillText("L", cx + r + 14, cy);
+    ctx.fillText("O", cx - r - 14, cy);
+    if (!pass) return;
+    const pts = pass.points.filter((p) => p.el >= 0);
+    let run = [], lit = pts[0]?.sunlit;
+    const flush = () => {
+      if (run.length < 2) { run = []; return; }
+      ctx.beginPath();
+      ctx.moveTo(run[0].x, run[0].y);
+      run.forEach((q) => ctx.lineTo(q.x, q.y));
+      ctx.strokeStyle = lit ? "#e4b15c" : "rgba(228,177,92,.45)";
+      ctx.lineWidth = lit ? 2.5 : 1.5;
+      ctx.setLineDash(lit ? [] : [4, 5]);
+      ctx.lineCap = "round";
+      ctx.stroke();
+      ctx.setLineDash([]);
+      run = [];
+    };
+    for (const p of pts) {
+      if (run.length && p.sunlit !== lit) flush();
+      lit = p.sunlit;
+      run.push(polar(p.az, p.el, r, cx, cy));
+    }
+    flush();
+    ctx.fillStyle = "#e4b15c";
+    pts.forEach((p, i) => {
+      if (i % 4) return;
+      const q = polar(p.az, p.el, r, cx, cy);
+      ctx.beginPath(); ctx.arc(q.x, q.y, 2.3, 0, Math.PI * 2); ctx.fill();
+    });
+    const peak = pts.reduce((b, p, i) => (p.el > pts[b].el ? i : b), 0);
+    if (pts[peak]) {
+      const q = polar(pts[peak].az, pts[peak].el, r, cx, cy);
+      ctx.save();
+      ctx.translate(q.x, q.y);
+      ctx.fillStyle = "#e4b15c";
+      ctx.beginPath(); ctx.moveTo(8, 0); ctx.lineTo(-6, 5); ctx.lineTo(-6, -5); ctx.closePath(); ctx.fill();
+      ctx.restore();
+    }
+    if (live && live.el > 0) {
+      const q = polar(live.az, live.el, r, cx, cy);
+      ctx.fillStyle = "#f6efe4";
+      ctx.beginPath(); ctx.arc(q.x, q.y, 4, 0, Math.PI * 2); ctx.fill();
+    }
+  }
+
+  function project(lat, lon, lat0, lon0, cx, cy, R) {
+    const φ = lat * Math.PI / 180, λ = lon * Math.PI / 180;
+    const φ0 = lat0 * Math.PI / 180, λ0 = lon0 * Math.PI / 180;
+    const cosc = Math.sin(φ0) * Math.sin(φ) + Math.cos(φ0) * Math.cos(φ) * Math.cos(λ - λ0);
+    if (cosc < 0.02) return null;
+    const x = Math.cos(φ) * Math.sin(λ - λ0);
+    const y = Math.cos(φ0) * Math.sin(φ) - Math.sin(φ0) * Math.cos(φ) * Math.cos(λ - λ0);
+    return { x: cx + R * x, y: cy - R * y };
+  }
+
+  function drawEarth(pass) {
+    const canvas = $("earth");
+    const css = canvas.clientWidth || 320;
+    const dpr = Math.min(2, devicePixelRatio || 1);
+    const w = Math.round(css * dpr);
+    canvas.width = w; canvas.height = w;
+    const ctx = canvas.getContext("2d");
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, w, w);
+    const cx = w / 2, cy = w / 2, R = w * 0.42;
+    const img = ctx.createImageData(w, w);
+    const data = img.data;
+    const night = tex?.night, day = tex?.day;
+    const sun = Z.subsolar(new Date(now));
+    for (let y = 0; y < w; y++) {
+      const dy = y + 0.5 - cy;
+      for (let x = 0; x < w; x++) {
+        const dx = x + 0.5 - cx;
+        const i = (y * w + x) * 4;
+        if (dx * dx + dy * dy > R * R) { data[i + 3] = 0; continue; }
+        const nx = dx / R, ny = -dy / R;
+        const nz = Math.sqrt(Math.max(0, 1 - nx * nx - ny * ny));
+        const φ0 = center.lat * Math.PI / 180, λ0 = center.lon * Math.PI / 180;
+        const phi = Math.asin(Math.max(-1, Math.min(1, nz * Math.sin(φ0) + ny * Math.cos(φ0))));
+        const lam = λ0 + Math.atan2(nx, nz * Math.cos(φ0) - ny * Math.sin(φ0));
+        const lat = phi * 180 / Math.PI;
+        let lon = (lam * 180 / Math.PI) % 360;
+        if (lon > 180) lon -= 360;
+        if (lon < -180) lon += 360;
+        let r = 16, g = 12, b = 46;
+        if (night) {
+          const nu = ((lon + 180) / 360);
+          const nv = (90 - lat) / 180;
+          const npx = Math.min(night.width - 1, (nu * night.width) | 0);
+          const npy = Math.min(night.height - 1, (nv * night.height) | 0);
+          const o = (npy * night.width + npx) * 4;
+          const lum = (night.data[o] + night.data[o + 1] + night.data[o + 2]) / 3;
+          const city = Math.max(0, Math.min(1, (lum - 14) / 72));
+          r = 14 * (1 - city) + Math.min(255, 70 + night.data[o] * 1.35) * city;
+          g = 10 * (1 - city) + Math.min(255, 42 + night.data[o + 1] * 1.1) * city;
+          b = 46 * (1 - city) + Math.min(255, 16 + night.data[o + 2] * 0.3) * city;
+          if (day) {
+            const cos = Math.sin(phi) * Math.sin(sun.lat * Math.PI / 180) + Math.cos(phi) * Math.cos(sun.lat * Math.PI / 180) * Math.cos(lam - sun.lon * Math.PI / 180);
+            const lit = Math.max(0, Math.min(1, (cos + 0.08) / 0.26));
+            if (lit > 0) {
+              const dpx = Math.min(day.width - 1, (nu * day.width) | 0);
+              const dpy = Math.min(day.height - 1, (nv * day.height) | 0);
+              const d = (dpy * day.width + dpx) * 4;
+              r = r * (1 - lit) + day.data[d] * lit;
+              g = g * (1 - lit) + day.data[d + 1] * lit;
+              b = b * (1 - lit) + day.data[d + 2] * lit;
+            }
+          }
+        }
+        const limb = 0.45 + 0.55 * nz;
+        data[i] = r * limb; data[i + 1] = g * limb; data[i + 2] = b * limb; data[i + 3] = 255;
+      }
+    }
+    ctx.putImageData(img, 0, 0);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const W = css;
+    const cX = W / 2, cY = W / 2, RR = W * 0.42;
+    ctx.beginPath(); ctx.arc(cX, cY, RR, 0, Math.PI * 2);
+    ctx.strokeStyle = "rgba(243,215,164,.4)"; ctx.stroke();
+    const line = (pts, color, width) => {
+      let run = [];
+      const flush = () => {
+        if (run.length < 2) { run = []; return; }
+        ctx.beginPath(); ctx.moveTo(run[0].x, run[0].y);
+        run.forEach((q) => ctx.lineTo(q.x, q.y));
+        ctx.strokeStyle = color; ctx.lineWidth = width; ctx.lineCap = "round"; ctx.stroke();
+        run = [];
+      };
+      pts.forEach((p, i) => {
+        const prev = pts[i - 1];
+        const q = project(p.lat, p.lon, center.lat, center.lon, cX, cY, RR);
+        if (!q || (prev && Math.abs(p.lon - prev.lon) > 40)) flush();
+        else run.push(q);
+      });
+      flush();
+    };
+    line(track, "rgba(214,226,255,.85)", 1.2);
+    if (pass) line(pass.points, "rgba(243,215,164,.95)", 2);
+    const you = project(place.lat, place.lon, center.lat, center.lon, cX, cY, RR);
+    if (you) {
+      ctx.fillStyle = "rgba(186,214,255,.4)";
+      ctx.beginPath(); ctx.arc(you.x, you.y, 8, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#f4f7ff";
+      ctx.beginPath(); ctx.arc(you.x, you.y, 2.2, 0, Math.PI * 2); ctx.fill();
+    }
+    if (live) {
+      const iss = project(live.lat, live.lon, center.lat, center.lon, cX, cY, RR);
+      if (iss) {
+        ctx.fillStyle = "rgba(243,215,164,.3)";
+        ctx.beginPath(); ctx.arc(iss.x, iss.y, 7, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "#f6efe4";
+        ctx.beginPath(); ctx.arc(iss.x, iss.y, 2.4, 0, Math.PI * 2); ctx.fill();
+      }
+    }
+    if (mode === "map") {
+      /* map is the same globe recentered; button swaps label only when texture mode stays globe */
+    }
+  }
+
+  function loadTex() {
+    const load = (src) => new Promise((res, rej) => {
+      const img = new Image();
+      img.crossOrigin = "anonymous";
+      img.onload = () => {
+        const c = document.createElement("canvas");
+        c.width = img.naturalWidth; c.height = img.naturalHeight;
+        const x = c.getContext("2d");
+        x.drawImage(img, 0, 0);
+        res(x.getImageData(0, 0, c.width, c.height));
+      };
+      img.onerror = rej;
+      img.src = src;
+    });
+    const bases = [`${ASSET}/textures/`, "textures/", "/textures/"];
+    (async () => {
+      for (const base of bases) {
+        try {
+          const [night, day] = await Promise.all([load(base + "earth-night.jpg"), load(base + "earth-day.jpg")]);
+          tex = { night, day };
+          paint.earth = true;
+          paint();
+          return;
+        } catch { /* next */ }
+      }
+    })();
+  }
+
+  async function refreshTle() {
+    try {
+      const res = await fetch("https://api.wheretheiss.at/v1/satellites/25544/tles", { headers: { accept: "application/json" } });
+      if (!res.ok) return;
+      const data = await res.json();
+      if (typeof data.line1 === "string" && data.line1.startsWith("1 ")) {
+        tle = { name: data.header || "ISS (ZARYA)", line1: data.line1.trim(), line2: data.line2.trim(), source: "live", fetchedAt: Date.now() };
+        compute();
+        paint.earth = true;
+        paint();
+      }
+    } catch { /* fallback already in use */ }
+  }
+
+  $("tabs").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-tab]");
+    if (!b) return;
+    tab = b.dataset.tab;
+    paint.earth = tab === "detalhes";
+    if (tab === "aovivo" && !$("yt").src) $("yt").src = "https://www.youtube-nocookie.com/embed/1NnJYU17ulc?rel=0";
+    paint();
+  });
+
+  $("placeName").addEventListener("click", () => $("sheet").showModal());
+  $("closeSheet").addEventListener("click", () => $("sheet").close());
+  $("cities").innerHTML = Z.PLACES.map((p) => `<button type="button" data-city="${p.name}">${p.name}</button>`).join("");
+  $("cities").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-city]");
+    if (!b) return;
+    const next = Z.PLACES.find((p) => p.name === b.dataset.city);
+    if (next) savePlace(next);
+    $("sheet").close();
+  });
+  $("gps").addEventListener("click", () => {
+    if (!navigator.geolocation) return;
+    navigator.geolocation.getCurrentPosition((pos) => {
+      savePlace({ name: "Minha posição", lat: pos.coords.latitude, lon: pos.coords.longitude, altM: pos.coords.altitude || 0 });
+      $("sheet").close();
+    });
+  });
+  $("share").addEventListener("click", async () => {
+    const pass = currentPass();
+    if (!pass) return;
+    const text = `ISS · ${Z.dayLabel(pass.aos)}\nComeça ${Z.clock(pass.aos)} em ${Z.bearing(pass.aosAz, 0)}.\nSobe até ${Math.round(pass.maxEl)}° e dura ${Z.duration(pass.los - pass.aos)}.\nZênite`;
+    try {
+      if (navigator.share) await navigator.share({ title: "Passagem da ISS", text });
+      else await navigator.clipboard.writeText(text);
+    } catch { /* dismissed */ }
+  });
+  $("about").addEventListener("click", () => $("aboutSheet").showModal());
+  $("closeAbout").addEventListener("click", () => $("aboutSheet").close());
+  $("copyTle").addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(`${tle.name}\n${tle.line1}\n${tle.line2}`); $("copyTle").textContent = "Copiado"; }
+    catch { /* ignore */ }
+  });
+  $("toIss").addEventListener("click", () => { if (live) center = { lat: live.lat, lon: live.lon }; drawEarth(currentPass()); });
+  $("toMe").addEventListener("click", () => { center = { lat: place.lat, lon: place.lon }; drawEarth(currentPass()); });
+
+  let drag = null;
+  $("earth").addEventListener("pointerdown", (e) => { drag = { x: e.clientX, y: e.clientY, ...center }; e.currentTarget.setPointerCapture(e.pointerId); });
+  $("earth").addEventListener("pointermove", (e) => {
+    if (!drag) return;
+    const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+    let lon = drag.lon - dx * 0.4;
+    let lat = Math.max(-62, Math.min(62, drag.lat + dy * 0.35));
+    lon = ((lon + 180) % 360 + 360) % 360 - 180;
+    center = { lat, lon };
+    drawEarth(currentPass());
+  });
+  $("earth").addEventListener("pointerup", () => { drag = null; });
+
+  compute();
+  paint.earth = true;
+  paint();
+  loadTex();
+  refreshTle();
+  setInterval(() => {
+    now = Date.now();
+    live = Z.sampleLive(tle.line1, tle.line2, place, new Date(now));
+    paint();
+  }, 1000);
+  setInterval(() => { compute(); paint.earth = true; paint(); }, 5 * 60 * 1000);
+})();
+</script>
+</body>
+</html>
